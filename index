@@ -1,0 +1,3958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Pocket Fahmi 💕 For Sayang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #ffe4ec;
+      --shell-pink: #ffb3c6;
+      --shell-dark: #fb6f92;
+      --cream: #fff9f5;
+      --ink: #3d2331;
+      --accent-red: #e63946;
+      --accent-gold: #ffb703;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #2b1924;
+      font-family: 'VT323', monospace;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', cursive;
+    }
+
+    .retro-text {
+      font-family: 'VT323', monospace;
+    }
+
+    canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* 4K Crisp Handheld Console Shell */
+    .phone-frame {
+      background: linear-gradient(180deg, #ffd1dc 0%, #ffb3c6 55%, #ff9eb5 100%);
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      padding-top: max(10px, env(safe-area-inset-top));
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+      padding-left: max(10px, env(safe-area-inset-left));
+      padding-right: max(10px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 450px) {
+      .phone-frame {
+        height: min(95dvh, 860px);
+        border: 4px solid #3d2331;
+        border-radius: 34px;
+        box-shadow:
+          inset -4px -4px 0px #fb6f92,
+          inset 4px 4px 0px #fff0f5,
+          0 0 0 2px rgba(255, 255, 255, 0.22),
+          0 22px 48px rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    .screen-bezel {
+      background: linear-gradient(180deg, #523648 0%, #3f2737 100%);
+      border: 3px solid #2b1924;
+      border-radius: 18px 18px 28px 18px;
+      padding: 8px 8px 10px 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.14),
+        inset 0 4px 10px rgba(0, 0, 0, 0.5);
+      min-height: 0;
+    }
+
+    .lcd-screen {
+      background: #fff9f5;
+      border: 3px solid #23141d;
+      border-radius: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      min-height: 0;
+      box-shadow: inset 0 0 18px rgba(61, 35, 49, 0.08);
+      background-image:
+        linear-gradient(rgba(255, 182, 193, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 182, 193, 0.16) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .lcd-screen > .hidden {
+      display: none !important;
+    }
+
+    .pixel-box {
+      background: #fffdfb;
+      border: 2.5px solid #3d2331;
+      box-shadow: 3px 3px 0px #3d2331, inset 0 1px 0 #ffffff;
+      border-radius: 9px;
+    }
+
+    .pixel-btn {
+      background: #ff8fab;
+      color: #fff;
+      border: 2.5px solid #3d2331;
+      box-shadow: 0 3px 0 #3d2331, inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+      border-radius: 8px;
+      transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.15s;
+      cursor: pointer;
+      text-shadow: 1px 1px 0 #3d2331;
+      min-height: 38px;
+    }
+
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #3d2331;
+    }
+
+    .pixel-btn-cream {
+      background: #fff2f7;
+      color: #3d2331;
+      border: 2px solid #3d2331;
+      box-shadow: 0 2.5px 0 #3d2331, inset 0 1px 0 #ffffff;
+      border-radius: 8px;
+      transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.12s;
+      cursor: pointer;
+    }
+
+    .pixel-btn-cream:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #3d2331;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.9; }
+      100% { transform: translateY(-130px) scale(1.15); opacity: 0; }
+    }
+
+    .floating-heart {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUp 2.6s ease-in forwards;
+      z-index: 40;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.65) translateY(10px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .pop-in {
+      animation: popBounce 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeFast {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-3px); }
+      75% { transform: translateX(3px); }
+    }
+
+    .shake-panic {
+      animation: shakeFast 0.12s infinite;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #ffe5ec;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #fb6f92;
+      border-radius: 3px;
+    }
+
+    @keyframes pulseLed {
+      0%, 100% { opacity: 1; box-shadow: 0 0 7px #ff4d6d; }
+      50% { opacity: 0.55; box-shadow: 0 0 2px #ff4d6d; }
+    }
+    .led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff4d6d;
+      border: 2px solid #2b1924;
+      animation: pulseLed 2s infinite;
+    }
+
+    input[type="text"] {
+      user-select: text;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile-First Phone Console Container -->
+  <div class="phone-frame" id="consoleShell">
+    <!-- Top Hardware Strip -->
+    <div class="flex items-center justify-between px-1.5 pb-1.5">
+      <div class="flex items-center gap-1.5">
+        <div class="led-dot"></div>
+        <span class="pixel-font text-[8px] tracking-wider text-[#3d2331]">POCKET FAHMI</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="retro-text text-base font-bold text-[#7a3b52]">FOR SAYANG 💕</span>
+        <button id="soundToggleBtn" onclick="toggleSound()" class="pixel-btn-cream px-2 py-0.5 text-xs font-bold" title="Toggle Sound">
+          🔊 ON
+        </button>
+      </div>
+    </div>
+
+    <!-- Dark Screen Bezel -->
+    <div class="screen-bezel">
+      <!-- Inner LCD Screen -->
+      <div class="lcd-screen" id="lcdScreen">
+
+        <!-- Compact Mobile Top Bar -->
+        <div class="bg-[#ffd6e0] border-b-2 border-[#3d2331] px-2 py-1.5 z-30 flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-1">
+            <span id="screenTitle" class="pixel-font text-[7.5px] text-[#3d2331] truncate">✨ MISS YOU EDITION ✨</span>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <span id="hudDayBadge" class="bg-white/90 border border-[#3d2331] rounded-full px-1.5 py-0.2 pixel-font text-[6.5px] text-[#3d2331]">☀️ D1</span>
+              <button onclick="advanceDayTransition('sleep')" class="bg-[#3d348b] text-[#fff3b0] border border-[#3d2331] rounded-full px-1.5 py-0.2 pixel-font text-[6px] active:scale-95" title="Sleep & Skip to Next Day">💤 SLEEP</button>
+              <span id="hudBodyBadge" class="bg-white/90 border border-[#3d2331] rounded-full px-1.5 py-0.2 pixel-font text-[6.5px] text-[#2a9d8f]">💪 FIT</span>
+              <div class="flex items-center gap-0.5 bg-white/90 border border-[#3d2331] rounded-full px-1.5 py-0.2">
+                <span class="text-xs">💖</span>
+                <span id="lovePointsDisplay" class="pixel-font text-[7px] text-[#d90429]">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant 8-Mode Switcher Grid -->
+          <div class="grid grid-cols-4 gap-1">
+            <button id="nav-menu" onclick="goHome()" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center bg-[#ff8fab] text-white">
+              🏠 HOME
+            </button>
+            <button id="nav-care" onclick="startMode('care')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              🍗 FEED
+            </button>
+            <button id="nav-makeover" onclick="startMode('makeover')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              👕 STYLE
+            </button>
+            <button id="nav-date" onclick="startMode('date')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              💕 DATE
+            </button>
+            <button id="nav-bike" onclick="startMode('bike')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              🏍️ RIDE
+            </button>
+            <button id="nav-pudding" onclick="startMode('pudding')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              🍮 PUDDING
+            </button>
+            <button id="nav-hugs" onclick="startMode('hugs')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              🎂 CAKE
+            </button>
+            <button id="nav-chat" onclick="startMode('chat')" class="pixel-btn-cream py-1 pixel-font text-[6.5px] text-center">
+              💬 CHAT
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 0: MAIN MENU ==================== -->
+        <div id="menuView" class="flex-1 flex flex-col items-center justify-between p-2.5 overflow-y-auto custom-scroll gap-2">
+          <div class="text-center">
+            <div class="inline-block bg-[#ffccd5] border-2 border-[#3d2331] px-2.5 py-0.5 rounded-full text-xs font-bold mb-1">
+              💌 OPEN WHENEVER YOU MISS ME
+            </div>
+            <h1 class="pixel-font text-sm text-[#d90429] leading-snug drop-shadow-[1px_1px_0_#3d2331]">
+              POCKET FAHMI
+            </h1>
+            <p class="retro-text text-lg text-[#593244] leading-none">
+              Made specially for sayang ❤️
+            </p>
+          </div>
+
+          <!-- Center Pixel Character Portrait Showcase -->
+          <div class="relative flex flex-col items-center">
+            <div class="pixel-box p-2 bg-gradient-to-b from-[#fff0f5] to-[#ffe5ec] relative">
+              <canvas id="menuSpriteCanvas" width="512" height="512" onclick="registerFaceTap('menu')" class="w-28 h-28 block cursor-pointer"></canvas>
+              <button onclick="advanceDayTransition('sleep')" class="absolute -bottom-2 -left-2 bg-[#3d348b] text-[#fff3b0] border-2 border-[#3d2331] rounded-full px-2.5 py-1 pixel-font text-[7px] shadow active:scale-95">
+                💤 SLEEP
+              </button>
+              <button onclick="pokeMenuFahmi()" class="absolute -bottom-2 -right-2 bg-[#ffb703] border-2 border-[#3d2331] rounded-full px-2.5 py-1 pixel-font text-[7.5px] shadow active:scale-95">
+                BOOP 👆
+              </button>
+            </div>
+            <div id="menuSpeechBubble" class="mt-2.5 bg-white border-2 border-[#3d2331] rounded-xl px-3 py-1.5 text-center shadow-sm max-w-[310px]">
+              <p class="retro-text text-lg leading-tight text-[#3d2331]">
+                "Hi sayang! Missing me already? Pick what you wanna do together!"
+              </p>
+            </div>
+          </div>
+
+          <!-- Game Mode Launcher Cards -->
+          <div class="w-full space-y-1.5">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="startMode('care')" class="pixel-btn p-2 text-left" style="background:#2a9d8f;">
+                <div class="pixel-font text-[7.5px]">🍗 FEED &amp; FIT</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Feed meals &amp; gym</div>
+              </button>
+              <button onclick="startMode('makeover')" class="pixel-btn p-2 text-left" style="background:#9b5de5;">
+                <div class="pixel-font text-[7.5px]">👕 FIT STUDIO</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Outfits, hair &amp; poses</div>
+              </button>
+            </div>
+
+            <button onclick="startMode('date')" class="w-full pixel-btn p-2 flex items-center justify-between text-left">
+              <div>
+                <div class="pixel-font text-[8px]">💕 DATE CHAPTERS (4 SEASONS)</div>
+                <div class="retro-text text-base text-[#fff0f5] leading-tight">20 chapters of branching stories &amp; scenic dates</div>
+              </div>
+              <span class="text-xl">🌙</span>
+            </button>
+
+            <button onclick="startMode('bike')" class="w-full pixel-btn p-2 flex items-center justify-between text-left" style="background:#ef476f;">
+              <div>
+                <div class="pixel-font text-[8px]">🏍️ RED CAFE RACER</div>
+                <div class="retro-text text-base text-[#fff0f5] leading-tight">Ride together &amp; watch my live reactions</div>
+              </div>
+              <span class="text-xl">💨</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="startMode('pudding')" class="pixel-btn p-2 text-left" style="background:#e07a5f;">
+                <div class="pixel-font text-[7.5px]">🍮 PUDDING</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Crack, whisk &amp; caramel</div>
+              </button>
+              <button onclick="startMode('hugs')" class="pixel-btn p-2 text-left" style="background:#f15bb5;">
+                <div class="pixel-font text-[7.5px]">🎂 CAKE MAKER</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Bake, frost &amp; decorate</div>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="startMode('karaoke')" class="pixel-btn p-2 text-left" style="background:#3a86ff;">
+                <div class="pixel-font text-[7px]">🎤 DUET</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Rhythm song</div>
+              </button>
+              <button onclick="startMode('paint')" class="pixel-btn p-2 text-left" style="background:#ffb703; color:#3d2331; text-shadow:none;">
+                <div class="pixel-font text-[7px]">🎨 ART DUEL</div>
+                <div class="retro-text text-sm text-[#3d2331] leading-tight">Draw battle</div>
+              </button>
+              <button onclick="startMode('chat')" class="pixel-btn p-2 text-left" style="background:#f77f00;">
+                <div class="pixel-font text-[7px]">💬 CHAT</div>
+                <div class="retro-text text-sm text-[#fff0f5] leading-tight">Text Fahmi</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1B: FEED & FIT (POU & WORKOUT GYM) ==================== -->
+        <div id="careView" class="hidden flex-1 flex flex-col p-2.5 overflow-y-auto custom-scroll justify-between gap-2">
+          <div class="flex items-center justify-between bg-[#ffe5ec] border-2 border-[#3d2331] rounded-lg px-2.5 py-1">
+            <span id="careDayTag" class="pixel-font text-[7.5px] text-[#d90429]">Day 1 • FIT</span>
+            <div class="flex items-center gap-1.5">
+              <span id="careWeightBadge" class="bg-white border border-[#3d2331] rounded px-1.5 py-0.5 pixel-font text-[6.5px] text-[#3d2331]">WEIGHT: 69KG</span>
+              <span id="unfedStreakBadge" class="bg-[#80ed99] border border-[#3d2331] rounded px-1.5 py-0.5 pixel-font text-[6.5px] text-[#3d2331]">FED</span>
+            </div>
+          </div>
+
+          <div class="pixel-box p-2 bg-gradient-to-b from-[#fff0f5] to-[#ffe5ec] flex items-center gap-2.5">
+            <div class="w-24 h-36 bg-white border-2 border-[#3d2331] rounded-lg overflow-hidden flex-shrink-0">
+              <canvas id="careSpriteCanvas" width="512" height="768" onclick="registerFaceTap('care')" class="w-full h-full cursor-pointer"></canvas>
+            </div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between">
+                <span id="careBodyStatusLabel" class="pixel-font text-[7px] text-[#2a9d8f]">BODY: FIT</span>
+                <span id="careFullnessLabel" class="pixel-font text-[7px] text-[#e07a5f]">FULL: 75%</span>
+              </div>
+              <div class="bg-white border-2 border-[#3d2331] rounded-lg p-2">
+                <p id="careSpeechText" class="retro-text text-lg leading-tight text-[#3d2331]">
+                  "Feed me caramel pudding or hit the gym together, sayang!"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workout Mini Panel -->
+          <div id="workoutMiniPanel" class="hidden pixel-box p-2 bg-[#fff3b0] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="pixel-font text-[7.5px] text-[#3d2331]">💪 WORKOUT GYM (REPS: <span id="workoutRepsCount">0</span>)</span>
+              <button onclick="closeWorkoutPanel()" class="pixel-btn-cream px-2 py-0.5 text-xs font-bold">✕</button>
+            </div>
+            <div class="w-full h-3 bg-white border-2 border-[#3d2331] rounded-full overflow-hidden">
+              <div id="workoutProgressBar" class="h-full bg-[#2a9d8f] transition-all" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <button onclick="doWorkoutRep('Push-Ups', 12, 2)" class="pixel-btn py-1.5 px-1 pixel-font text-[6px]" style="background:#2a9d8f;">
+                🤸 PUSH-UPS
+              </button>
+              <button onclick="doWorkoutRep('Cardio Run', 18, 3)" class="pixel-btn py-1.5 px-1 pixel-font text-[6px]" style="background:#3a86ff;">
+                🏃 SPRINT
+              </button>
+              <button onclick="doWorkoutRep('Heavy Lift', 15, 2)" class="pixel-btn py-1.5 px-1 pixel-font text-[6px]" style="background:#9b5de5;">
+                🏋️ WEIGHTS
+              </button>
+            </div>
+          </div>
+
+          <!-- Food & Gym Buttons -->
+          <div class="pixel-box p-2 bg-white space-y-1.5">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="feedFahmiItem('pudding', 20, 3, 'Caramel Pudding')" class="pixel-btn-cream py-1.5 px-1 text-center">
+                <div class="text-lg leading-none">🍮</div>
+                <div class="pixel-font text-[6px] mt-0.5">PUDDING +20%</div>
+              </button>
+              <button onclick="feedFahmiItem('chicken', 35, 4, 'Crispy Chicken')" class="pixel-btn-cream py-1.5 px-1 text-center">
+                <div class="text-lg leading-none">🍗</div>
+                <div class="pixel-font text-[6px] mt-0.5">FEAST +35%</div>
+              </button>
+              <button onclick="feedFahmiItem('boba', 15, 3, 'Brown Sugar Boba')" class="pixel-btn-cream py-1.5 px-1 text-center">
+                <div class="text-lg leading-none">🧋</div>
+                <div class="pixel-font text-[6px] mt-0.5">BOBA +15%</div>
+              </button>
+              <button onclick="feedFahmiItem('ramen', 30, 4, 'Spicy Ramen')" class="pixel-btn-cream py-1.5 px-1 text-center">
+                <div class="text-lg leading-none">🍜</div>
+                <div class="pixel-font text-[6px] mt-0.5">RAMEN +30%</div>
+              </button>
+              <button onclick="feedFahmiItem('salad', 12, -2, 'Fresh Protein Salad')" class="pixel-btn-cream py-1.5 px-1 text-center" style="background:#e8f8f5;">
+                <div class="text-lg leading-none">🥗</div>
+                <div class="pixel-font text-[6px] mt-0.5">FIT SALAD -2KG</div>
+              </button>
+              <button onclick="feedFahmiItem('cake', 25, 3, 'Strawberry Shortcake')" class="pixel-btn-cream py-1.5 px-1 text-center">
+                <div class="text-lg leading-none">🍰</div>
+                <div class="pixel-font text-[6px] mt-0.5">CAKE +25%</div>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="openWorkoutPanel()" class="pixel-btn py-1.5 px-1 pixel-font text-[6.5px]" style="background:#2a9d8f;">
+                💪 GYM WORKOUT
+              </button>
+              <button onclick="advanceDayTransition('sleep')" class="pixel-btn py-1.5 px-1 pixel-font text-[6.5px]" style="background:#3d348b; color:#fff3b0;">
+                💤 SLEEP (NEXT DAY)
+              </button>
+              <button onclick="advanceDayTransition('skip')" class="pixel-btn-cream py-1.5 px-1 pixel-font text-[6.5px]">
+                ⏭️ SKIP DAY
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 1: DATE CHAPTERS (4 SEASONS • 20 CHAPTERS) ==================== -->
+        <div id="dateView" class="hidden flex-1 flex flex-col p-2 overflow-y-auto custom-scroll justify-between gap-1.5">
+          <!-- Season & Chapter Header -->
+          <div class="bg-[#ffe5ec] border-2 border-[#3d2331] rounded-lg px-2 py-1 space-y-1">
+            <div class="flex items-center justify-between gap-1">
+              <span id="seasonBadge" class="bg-[#d90429] text-white border border-[#3d2331] rounded px-1.5 py-0.2 pixel-font text-[6.5px]">S1 • SWEET CAFE</span>
+              <span id="chapterBadge" class="pixel-font text-[7px] text-[#3d2331]">CH 1 / 20</span>
+              <button onclick="toggleDateChapterDrawer()" class="bg-white border border-[#3d2331] rounded px-1.5 py-0.2 pixel-font text-[6px] text-[#3d2331] active:scale-95">
+                📖 20 CH
+              </button>
+            </div>
+            <!-- 4-Season Quick Tabs -->
+            <div class="grid grid-cols-4 gap-1">
+              <button id="seasonTab1" onclick="jumpToSeason(1)" class="pixel-btn-cream py-0.5 pixel-font text-[5.5px] text-center">🌸 S1 CAFE</button>
+              <button id="seasonTab2" onclick="jumpToSeason(2)" class="pixel-btn-cream py-0.5 pixel-font text-[5.5px] text-center">☔ S2 RAIN</button>
+              <button id="seasonTab3" onclick="jumpToSeason(3)" class="pixel-btn-cream py-0.5 pixel-font text-[5.5px] text-center">🏖️ S3 BEACH</button>
+              <button id="seasonTab4" onclick="jumpToSeason(4)" class="pixel-btn-cream py-0.5 pixel-font text-[5.5px] text-center">✨ S4 EVER</button>
+            </div>
+            <!-- 20-Chapter Visual Progress Bar -->
+            <div class="w-full h-2 bg-white border border-[#3d2331] rounded-full overflow-hidden">
+              <div id="dateProgressBar" class="h-full bg-gradient-to-r from-[#ff8fab] to-[#ffb703] transition-all duration-300" style="width: 5%"></div>
+            </div>
+          </div>
+
+          <!-- 4K Pixel-Art Visual Novel Stage -->
+          <div id="dateStage" class="pixel-box relative overflow-hidden flex flex-col items-center justify-end h-52 bg-[#ffd6e0]">
+            <canvas id="dateSpriteCanvas" width="1280" height="768" onclick="registerFaceTap('date')" class="absolute inset-0 w-full h-full block cursor-pointer"></canvas>
+            <div id="dateSceneLabel" class="absolute top-2 left-2 bg-white/95 border border-[#3d2331] rounded px-2 py-0.5 retro-text text-sm font-bold z-10 shadow-sm">
+              Sunset Dessert Cafe
+            </div>
+            <div class="absolute top-2 right-2 flex items-center gap-1 z-10">
+              <span id="dateMoodTag" class="bg-white/95 border border-[#3d2331] rounded px-1.5 py-0.5 retro-text text-xs font-bold text-[#593244]">Happy 😊</span>
+              <span id="dateSceneIcon" class="text-xl drop-shadow">🍮</span>
+            </div>
+            <div id="dateReactionTag" class="relative z-10 mb-1.5 bg-[#ffb703] border-2 border-[#3d2331] rounded-full px-2.5 py-0.5 pixel-font text-[6.5px] text-[#3d2331] shadow">
+              ✨ SO HAPPY TO SEE YOU ✨
+            </div>
+
+            <!-- Interactive 20-Chapter Selector Overlay Drawer -->
+            <div id="dateChapterDrawer" class="hidden absolute inset-0 bg-[#2b1924]/92 p-2.5 z-20 flex flex-col justify-between overflow-y-auto custom-scroll">
+              <div class="flex items-center justify-between border-b border-[#ff8fab] pb-1">
+                <span class="pixel-font text-[7.5px] text-[#ffb703]">SELECT CHAPTER (1 - 20)</span>
+                <button onclick="toggleDateChapterDrawer()" class="bg-[#ff8fab] text-white border border-white rounded px-1.5 py-0.5 pixel-font text-[6.5px]">✕ CLOSE</button>
+              </div>
+              <div id="dateChapterGrid" class="grid grid-cols-5 gap-1.5 my-1.5"></div>
+              <div class="retro-text text-sm text-[#ffd6e0] text-center leading-none">
+                Tap any chapter across all 4 Seasons to jump straight in!
+              </div>
+            </div>
+          </div>
+
+          <!-- Dialogue Box -->
+          <div class="pixel-box p-2 bg-white">
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="pixel-font text-[7.5px] text-[#d90429]">FAHMI:</span>
+              <span id="dateChoiceFeedback" class="retro-text text-sm font-bold text-[#2a9d8f]"></span>
+            </div>
+            <p id="dateDialogueText" class="retro-text text-lg leading-snug text-[#3d2331] min-h-[42px]">
+              "Hey sayang! I saved the coziest corner table for us. What dessert should we order first?"
+            </p>
+          </div>
+
+          <!-- Branching Choices -->
+          <div id="dateChoicesContainer" class="space-y-1"></div>
+        </div>
+
+        <!-- ==================== VIEW 2: RED CAFE RACER RIDE ==================== -->
+        <div id="bikeView" class="hidden flex-1 flex flex-col relative overflow-hidden min-h-0">
+          <div class="flex items-center justify-between bg-[#2b1924] text-white px-2.5 py-1.5 border-b-2 border-[#3d2331] z-20">
+            <div class="flex items-center gap-2">
+              <div id="bikePortraitFrame" class="w-12 h-12 bg-[#ffe5ec] border-2 border-[#ffb703] rounded-lg overflow-hidden flex-shrink-0 relative">
+                <canvas id="bikeFaceCanvas" width="512" height="512" onclick="registerFaceTap('bike')" class="w-full h-full cursor-pointer"></canvas>
+              </div>
+              <div>
+                <div id="bikeReactionTitle" class="pixel-font text-[8px] text-[#ffb703]">CRUISING 😎</div>
+                <div id="bikeReactionSub" class="retro-text text-base text-[#ffd6e0] leading-tight max-w-[135px] truncate">
+                  "Hold tight sayang!"
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="pixel-font text-[8px] text-[#ff8fab]">SCORE: <span id="bikeScore">0</span></div>
+              <div class="retro-text text-sm text-[#ffd6e0] leading-none">BEST: <span id="bikeBest">0</span></div>
+              <div id="bikeLives" class="text-sm tracking-tighter leading-tight">❤️❤️❤️</div>
+            </div>
+          </div>
+
+          <div id="bikeCanvasWrapper" class="flex-1 relative w-full h-full bg-[#4a4e69] overflow-hidden touch-none min-h-0">
+            <canvas id="bikeGameCanvas" class="w-full h-full block"></canvas>
+
+            <div id="bikeComicAlert" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 bg-[#ffb703] border-2 border-[#3d2331] px-2.5 py-1 rounded-full pixel-font text-[8px] text-[#3d2331] shadow-md whitespace-nowrap z-20">
+              ⚠️ WHOA! CLOSE ONE!
+            </div>
+
+            <div id="bikeOverlay" class="absolute inset-0 bg-[#2b1924]/80 flex flex-col items-center justify-center p-3 text-center z-30">
+              <div class="pixel-box p-3.5 max-w-[290px] w-full bg-[#fff8f3]">
+                <div id="bikeOverlayTitle" class="pixel-font text-[10px] text-[#d90429] mb-1.5">
+                  RED CAFE RACER 🏍️
+                </div>
+                <p id="bikeOverlayDesc" class="retro-text text-lg leading-tight text-[#3d2331] mb-2.5">
+                  Steer our red cafe racer together! Dodge cones, potholes, cats &amp; cars—grab hearts &amp; pudding!
+                </p>
+                <div class="bg-[#ffe5ec] border border-[#3d2331] rounded p-1.5 mb-2.5 retro-text text-base leading-tight">
+                  📱 <b>Drag on Road</b> or use <b>Thumb Buttons</b><br/>
+                  ⚡ <b>Near-Miss</b> = +50 Bonus &amp; Panicked Face!
+                </div>
+                <button onclick="launchBikeGame()" class="w-full pixel-btn py-2.5 pixel-font text-[9px]">
+                  START RIDE ❤️
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 bg-[#ffd6e0] border-t-2 border-[#3d2331] p-2 z-20">
+            <button id="steerLeftBtn" class="pixel-btn-cream py-2.5 pixel-font text-[10px] active:bg-[#ff8fab] active:text-white">
+              ◀ LEFT
+            </button>
+            <button id="steerRightBtn" class="pixel-btn-cream py-2.5 pixel-font text-[10px] active:bg-[#ff8fab] active:text-white">
+              RIGHT ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 3: POCKET CHAT ==================== -->
+        <div id="chatView" class="hidden flex-1 flex flex-col overflow-hidden relative min-h-0">
+          <div class="bg-[#ffe5ec] border-b-2 border-[#3d2331] px-2.5 py-1.5 flex items-center justify-between z-20">
+            <div class="flex items-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-white border-2 border-[#3d2331] overflow-hidden flex-shrink-0">
+                <canvas id="chatHeaderCanvas" width="512" height="512" onclick="registerFaceTap('chat')" class="w-full h-full cursor-pointer"></canvas>
+              </div>
+              <div>
+                <div class="flex items-center gap-1">
+                  <span class="pixel-font text-[8px] text-[#3d2331]">Fahmi 💖</span>
+                  <span class="inline-block w-2 h-2 rounded-full bg-green-500"></span>
+                </div>
+                <div id="chatTypingStatus" class="retro-text text-sm text-[#7a3b52] leading-none">
+                  Online • Always here for sayang
+                </div>
+              </div>
+            </div>
+            <button onclick="sendStickerHeart()" class="pixel-btn px-2.5 py-1 retro-text text-base font-bold min-h-[36px]">
+              Send 💕
+            </button>
+          </div>
+
+          <div id="chatFacePopup" class="hidden mx-2 mt-1.5 pixel-box p-2 bg-gradient-to-r from-[#fff0f5] to-[#ffe5ec] flex items-center gap-2.5 pop-in z-20">
+            <div class="w-14 h-14 bg-white border-2 border-[#3d2331] rounded-lg overflow-hidden flex-shrink-0">
+              <canvas id="chatPopupCanvas" width="512" height="512" onclick="registerFaceTap('chat')" class="w-full h-full cursor-pointer"></canvas>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <span id="chatPopupMoodBadge" class="bg-[#ff8fab] text-white border border-[#3d2331] rounded px-1.5 py-0.2 pixel-font text-[7px]">
+                  BLUSHING 🥰
+                </span>
+                <button onclick="hideChatPopup()" class="text-xs font-bold text-[#7a3b52] px-1.5 py-0.5">✕</button>
+              </div>
+              <p id="chatPopupActionText" class="retro-text text-base text-[#3d2331] leading-tight mt-0.5">
+                *Fahmi smiles softly looking at his phone*
+              </p>
+            </div>
+          </div>
+
+          <div id="chatMessages" class="flex-1 p-2.5 overflow-y-auto custom-scroll space-y-2 min-h-0"></div>
+
+          <div class="bg-[#fff0f5] border-t border-[#ffb3c6] px-2 py-1.5 flex gap-1.5 overflow-x-auto custom-scroll">
+            <button onclick="sendQuickChat('I miss you so much 🥺')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2.5 py-1 retro-text text-base active:bg-[#ffe5ec]">
+              🥺 I miss you
+            </button>
+            <button onclick="sendQuickChat('I am tired today 😴')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2.5 py-1 retro-text text-base active:bg-[#ffe5ec]">
+              😴 I'm tired
+            </button>
+            <button onclick="sendQuickChat('Craving sweet dessert 🍮')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2.5 py-1 retro-text text-base active:bg-[#ffe5ec]">
+              🍮 Craving dessert
+            </button>
+            <button onclick="sendQuickChat('Take me on a bike ride! 🏍️')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2.5 py-1 retro-text text-base active:bg-[#ffe5ec]">
+              🏍️ Bike ride?
+            </button>
+            <button onclick="sendQuickChat('Tell me something sweet 💕')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2.5 py-1 retro-text text-base active:bg-[#ffe5ec]">
+              💕 Say something sweet
+            </button>
+          </div>
+
+          <form onsubmit="handleChatSubmit(event)" class="bg-[#ffd6e0] border-t-2 border-[#3d2331] p-1.5 flex gap-1.5">
+            <input
+              id="chatInput"
+              type="text"
+              placeholder="Type to Fahmi..."
+              autocomplete="off"
+              class="flex-1 bg-white border-2 border-[#3d2331] rounded-lg px-2.5 py-1.5 retro-text text-lg text-[#3d2331] focus:outline-none"
+            />
+            <button type="submit" class="pixel-btn px-3 py-1 pixel-font text-[8px] min-h-[40px]">
+              SEND
+            </button>
+          </form>
+        </div>
+
+        <!-- ==================== VIEW 4: EXPANDED FIT & STYLE STUDIO ==================== -->
+        <div id="makeoverView" class="hidden flex-1 flex flex-col p-2 overflow-y-auto custom-scroll justify-between gap-1.5">
+          <div class="pixel-box p-2 bg-gradient-to-b from-[#fff0f5] to-[#ffe5ec] flex items-center gap-2.5">
+            <div class="w-24 h-36 bg-white border-2 border-[#3d2331] rounded-lg overflow-hidden flex-shrink-0 shadow-sm">
+              <canvas id="makeoverSpriteCanvas" width="512" height="768" onclick="registerFaceTap('makeover')" class="w-full h-full cursor-pointer"></canvas>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span id="makeoverMoodTag" class="inline-block bg-[#ffb703] border border-[#3d2331] rounded px-1.5 py-0.5 pixel-font text-[6.5px] text-[#3d2331]">
+                  4K FIT STUDIO ✨
+                </span>
+                <button onclick="randomizeFit()" class="bg-[#ff8fab] text-white border border-[#3d2331] rounded px-1.5 py-0.5 pixel-font text-[6px] active:scale-95">
+                  🎲 RANDOM
+                </button>
+              </div>
+              <p id="makeoverReactionText" class="retro-text text-base leading-tight text-[#3d2331] mt-1">
+                "How do I look, sayang? Mix &amp; match any hair, top, pants, shoes or shades!"
+              </p>
+            </div>
+          </div>
+
+          <div class="pixel-box p-2 bg-white space-y-1.5 overflow-y-auto custom-scroll">
+            <!-- Hairstyles & Dye -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">💇‍♂️ HAIR &amp; COLOR</div>
+              <div class="grid grid-cols-6 gap-1 mb-1">
+                <button onclick="setHairStyle('curtain')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">CURTAIN</button>
+                <button onclick="setHairStyle('spiky')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SPIKY</button>
+                <button onclick="setHairStyle('messy')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">MESSY</button>
+                <button onclick="setHairStyle('sidepart')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">PART</button>
+                <button onclick="setHairStyle('wolfcut')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">WOLF</button>
+                <button onclick="setHairStyle('bald')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">BALD</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="pixel-font text-[5.5px] text-[#3d2331]">DYE:</span>
+                <button onclick="setHairColor('#16141c')" class="w-5 h-5 rounded-full bg-[#16141c] border-2 border-[#3d2331]" title="Jet Black"></button>
+                <button onclick="setHairColor('#7f4f24')" class="w-5 h-5 rounded-full bg-[#7f4f24] border-2 border-[#3d2331]" title="Chestnut Brown"></button>
+                <button onclick="setHairColor('#d4a373')" class="w-5 h-5 rounded-full bg-[#d4a373] border-2 border-[#3d2331]" title="Honey Blonde"></button>
+                <button onclick="setHairColor('#ff4d6d')" class="w-5 h-5 rounded-full bg-[#ff4d6d] border-2 border-[#3d2331]" title="Sakura Pink"></button>
+                <button onclick="setHairColor('#3a86ff')" class="w-5 h-5 rounded-full bg-[#3a86ff] border-2 border-[#3d2331]" title="Ocean Blue"></button>
+              </div>
+            </div>
+
+            <!-- Tops / Shirts -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">👕 TOPS &amp; JACKETS</div>
+              <div class="grid grid-cols-3 gap-1">
+                <button onclick="setOutfit('polo')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">POLO</button>
+                <button onclick="setOutfit('hoodie')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">HOODIE</button>
+                <button onclick="setOutfit('racing')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">RACER JKT</button>
+                <button onclick="setOutfit('sweater')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">SWEATER</button>
+                <button onclick="setOutfit('blazer')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">BLAZER</button>
+                <button onclick="toggleRemoveShirt()" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]" style="background:#ffe5ec;">NO SHIRT</button>
+              </div>
+            </div>
+
+            <!-- Bottoms / Pants -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">👖 PANTS &amp; BOTTOMS</div>
+              <div class="grid grid-cols-3 gap-1">
+                <button onclick="setPantsStyle('jeans')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">JEANS</button>
+                <button onclick="setPantsStyle('joggers')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">JOGGERS</button>
+                <button onclick="setPantsStyle('cargos')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">CARGOS</button>
+                <button onclick="setPantsStyle('slacks')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">SLACKS</button>
+                <button onclick="setPantsStyle('shorts')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">SHORTS</button>
+                <button onclick="toggleRemovePants()" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]" style="background:#ffe5ec;">NO PANTS</button>
+              </div>
+            </div>
+
+            <!-- Footwear -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">👟 FOOTWEAR</div>
+              <div class="grid grid-cols-5 gap-1">
+                <button onclick="setShoeStyle('sneakers')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SNEAKS</button>
+                <button onclick="setShoeStyle('loafers')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">LOAFER</button>
+                <button onclick="setShoeStyle('boots')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">BOOTS</button>
+                <button onclick="setShoeStyle('slides')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SLIDES</button>
+                <button onclick="setShoeStyle('socks')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SOCKS</button>
+              </div>
+            </div>
+
+            <!-- Accessories -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">🕶️ ACCESSORIES</div>
+              <div class="grid grid-cols-6 gap-1">
+                <button onclick="setAccessoryStyle('none')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">NONE</button>
+                <button onclick="setAccessoryStyle('shades')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SHADES</button>
+                <button onclick="setAccessoryStyle('glasses')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">SPECS</button>
+                <button onclick="setAccessoryStyle('cap')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">CAP</button>
+                <button onclick="setAccessoryStyle('headset')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">AUDIO</button>
+                <button onclick="setAccessoryStyle('crown')" class="pixel-btn-cream py-1 px-0.5 pixel-font text-[5.5px]">CROWN</button>
+              </div>
+            </div>
+
+            <!-- Poses -->
+            <div>
+              <div class="pixel-font text-[5.5px] text-[#7a3b52] mb-0.5">🕺 POSES</div>
+              <div class="grid grid-cols-6 gap-1">
+                <button onclick="setPoseStyle('stand')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">STAND</button>
+                <button onclick="setPoseStyle('wave')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">WAVE</button>
+                <button onclick="setPoseStyle('flex')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">FLEX</button>
+                <button onclick="setPoseStyle('heart')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">HEART</button>
+                <button onclick="setPoseStyle('peace')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">PEACE</button>
+                <button onclick="setPoseStyle('shy')" class="pixel-btn py-1 px-0.5 pixel-font text-[5.5px] min-h-[28px]">SHY</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 5: INTERACTIVE CARAMEL PUDDING KITCHEN ==================== -->
+        <div id="puddingView" class="hidden flex-1 flex flex-col p-2 justify-between gap-1.5 overflow-hidden">
+          <div class="flex-1 pixel-box bg-[#fff8f3] flex flex-col justify-between overflow-hidden min-h-0 relative">
+            <div class="flex items-center justify-between bg-[#fff0f5] border-b-2 border-[#3d2331] px-2 py-1 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-9 h-9 bg-white border-2 border-[#3d2331] rounded-lg overflow-hidden flex-shrink-0">
+                  <canvas id="puddingFahmiCanvas" width="512" height="512" onclick="registerFaceTap('pudding')" class="w-full h-full cursor-pointer"></canvas>
+                </div>
+                <div class="min-w-0">
+                  <div id="puddingFahmiMood" class="pixel-font text-[7px] text-[#d90429] truncate">Chef Fahmi! 🍮</div>
+                  <div id="puddingStatusLabel" class="retro-text text-base font-bold text-[#3d2331] leading-tight truncate">Step 1: Melt sugar into golden caramel!</div>
+                </div>
+              </div>
+              <button onclick="resetPuddingBowl()" class="pixel-btn-cream px-2 py-1 pixel-font text-[6px] flex-shrink-0">RESET</button>
+            </div>
+
+            <!-- 6-Step Progress Bar -->
+            <div class="grid grid-cols-6 gap-0.5 px-1.5 pt-1 bg-[#fff8f3]">
+              <div id="pudPill1" class="bg-[#ffb703] border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">1.SUGAR</div>
+              <div id="pudPill2" class="bg-white border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">2.EGGS</div>
+              <div id="pudPill3" class="bg-white border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">3.MILK</div>
+              <div id="pudPill4" class="bg-white border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">4.WHISK</div>
+              <div id="pudPill5" class="bg-white border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">5.BAKE</div>
+              <div id="pudPill6" class="bg-white border border-[#3d2331] rounded py-0.5 text-center pixel-font text-[5px]">6.SERVE</div>
+            </div>
+
+            <div class="flex-1 relative min-h-0 touch-none">
+              <canvas id="puddingBowlCanvas" width="900" height="600" class="w-full h-full block cursor-pointer"></canvas>
+            </div>
+          </div>
+
+          <div id="puddingControls" class="pixel-box p-2 bg-white space-y-1.5"></div>
+        </div>
+
+        <!-- ==================== VIEW 6: PIXEL CAKE MAKER GAME ==================== -->
+        <div id="hugsView" class="hidden flex-1 flex flex-col p-2 justify-between gap-1.5 overflow-hidden">
+          <div class="flex items-center justify-between bg-[#ffe5ec] border-2 border-[#3d2331] rounded-lg px-2 py-1">
+            <div class="flex items-center gap-2">
+              <div class="w-10 h-10 bg-white border-2 border-[#3d2331] rounded-lg overflow-hidden flex-shrink-0">
+                <canvas id="hugsFahmiCanvas" width="512" height="512" onclick="registerFaceTap('hugs')" class="w-full h-full cursor-pointer"></canvas>
+              </div>
+              <div>
+                <div id="hugsMoodLabel" class="pixel-font text-[7.5px] text-[#d90429]">CAKE BAKER 🎂</div>
+                <div id="cakeStepSub" class="retro-text text-base text-[#593244] leading-tight">Bake, frost &amp; decorate!</div>
+              </div>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="pixel-font text-[7.5px] text-[#3d2331]">PTS: <span id="hugsScore">0</span></div>
+              <div class="inline-block bg-white border border-[#3d2331] rounded px-1.5 py-0.2 pixel-font text-[6px] text-[#e07a5f]">BAKERY 🍰</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1 text-center">
+            <div id="cakePill1" class="bg-[#ffb703] border border-[#3d2331] rounded py-0.5 pixel-font text-[6px] text-[#3d2331]">1. BAKE</div>
+            <div id="cakePill2" class="bg-white border border-[#3d2331] rounded py-0.5 pixel-font text-[6px] text-[#7a3b52]">2. FROST</div>
+            <div id="cakePill3" class="bg-white border border-[#3d2331] rounded py-0.5 pixel-font text-[6px] text-[#7a3b52]">3. TOP</div>
+            <div id="cakePill4" class="bg-white border border-[#3d2331] rounded py-0.5 pixel-font text-[6px] text-[#7a3b52]">4. SERVE</div>
+          </div>
+
+          <div id="hugsArenaWrapper" class="flex-1 pixel-box bg-[#fff8f3] relative overflow-hidden min-h-0 touch-none flex flex-col">
+            <canvas id="hugsCanvas" width="900" height="630" class="w-full h-full block cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Cake Controls -->
+          <div class="pixel-box p-2 bg-white space-y-1.5">
+            <div class="grid grid-cols-3 gap-1">
+              <button onclick="cakeActionMixBake('vanilla')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">🍰 VANILLA BAKE</button>
+              <button onclick="cakeActionMixBake('strawberry')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">🍓 BERRY BAKE</button>
+              <button onclick="cakeActionMixBake('choco')" class="pixel-btn-cream py-1 px-1 pixel-font text-[6px]">🍫 CHOCO BAKE</button>
+            </div>
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1">
+                <span class="pixel-font text-[5.5px]">FROST:</span>
+                <button onclick="setCakeFrostColor('#ff8fab')" class="w-5 h-5 rounded-full bg-[#ff8fab] border-2 border-[#3d2331]"></button>
+                <button onclick="setCakeFrostColor('#fff3b0')" class="w-5 h-5 rounded-full bg-[#fff3b0] border-2 border-[#3d2331]"></button>
+                <button onclick="setCakeFrostColor('#7f4f24')" class="w-5 h-5 rounded-full bg-[#7f4f24] border-2 border-[#3d2331]"></button>
+                <button onclick="setCakeFrostColor('#a2d2ff')" class="w-5 h-5 rounded-full bg-[#a2d2ff] border-2 border-[#3d2331]"></button>
+              </div>
+              <div class="flex items-center gap-1">
+                <span class="pixel-font text-[5.5px]">ICING:</span>
+                <button onclick="setCakeTopColor('#ffffff')" class="w-4 h-4 rounded bg-white border border-[#3d2331]"></button>
+                <button onclick="setCakeTopColor('#ff4d6d')" class="w-4 h-4 rounded bg-[#ff4d6d] border border-[#3d2331]"></button>
+                <button onclick="setCakeTopColor('#ffb703')" class="w-4 h-4 rounded bg-[#ffb703] border border-[#3d2331]"></button>
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-1">
+              <button onclick="addCakeTopping('🍓')" class="pixel-btn-cream py-1 text-sm">🍓</button>
+              <button onclick="addCakeTopping('🍒')" class="pixel-btn-cream py-1 text-sm">🍒</button>
+              <button onclick="addCakeTopping('💖')" class="pixel-btn-cream py-1 text-sm">💖</button>
+              <button onclick="addCakeTopping('🕯️')" class="pixel-btn-cream py-1 text-sm">🕯️</button>
+              <button onclick="serveCakeToFahmi()" class="pixel-btn py-1 pixel-font text-[6px] min-h-[32px]">SERVE!</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 7: KARAOKE RHYTHM DUET ==================== -->
+        <div id="karaokeView" class="hidden flex-1 flex flex-col p-2 justify-between gap-1.5 overflow-hidden">
+          <div class="flex items-center justify-between bg-[#2b1924] text-white border-2 border-[#3d2331] rounded-lg px-2 py-1">
+            <div class="flex items-center gap-1.5">
+              <div class="w-9 h-9 bg-[#ffe5ec] border border-[#ffb703] rounded overflow-hidden">
+                <canvas id="karaokeFahmiCanvas" width="512" height="512" onclick="registerFaceTap('karaoke')" class="w-full h-full cursor-pointer"></canvas>
+              </div>
+              <div>
+                <div id="karaokeStatusText" class="pixel-font text-[7px] text-[#ffb703]">KARAOKE DUET 🎤</div>
+                <div class="retro-text text-sm text-[#ffd6e0] leading-none">Tap notes on the gold bar!</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="pixel-font text-[7px] text-[#ff8fab]">PTS: <span id="karaokeScore">0</span></div>
+              <div class="retro-text text-sm text-[#80ed99] leading-none">COMBO: <span id="karaokeCombo">0</span>x</div>
+            </div>
+          </div>
+
+          <div id="karaokeArenaWrapper" class="flex-1 pixel-box bg-[#2b1924] relative overflow-hidden min-h-0">
+            <canvas id="karaokeCanvas" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="hitKaraokeLane(0)" class="pixel-btn py-2.5 pixel-font text-[8px]" style="background:#ff4d6d;">💕 LOVE</button>
+            <button onclick="hitKaraokeLane(1)" class="pixel-btn py-2.5 pixel-font text-[8px]" style="background:#ffb703; color:#3d2331; text-shadow:none;">⭐ STAR</button>
+            <button onclick="hitKaraokeLane(2)" class="pixel-btn py-2.5 pixel-font text-[8px]" style="background:#3a86ff;">🎵 BEAT</button>
+          </div>
+        </div>
+
+        <!-- ==================== VIEW 8: FINGER PAINT ART DUEL ==================== -->
+        <div id="paintView" class="hidden flex-1 flex flex-col p-2 justify-between gap-1.5 overflow-hidden">
+          <div class="flex items-center justify-between bg-[#ffe5ec] border-2 border-[#3d2331] rounded-lg px-2 py-1">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="w-9 h-9 bg-white border border-[#3d2331] rounded overflow-hidden flex-shrink-0">
+                <canvas id="paintFahmiCanvas" width="512" height="512" onclick="registerFaceTap('paint')" class="w-full h-full cursor-pointer"></canvas>
+              </div>
+              <div class="min-w-0">
+                <div id="paintPromptLabel" class="pixel-font text-[7px] text-[#d90429] truncate">TOPIC: APPLE TREE 🌳</div>
+                <div id="paintTimerLabel" class="retro-text text-sm text-[#3d2331] leading-none">Time: 30s • Draw together!</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 flex-shrink-0">
+              <input id="paintDurationSlider" type="range" min="15" max="60" step="5" value="30" oninput="updatePaintDurationLabel(this.value)" class="w-12 accent-[#ff8fab]" />
+              <button onclick="startPaintBattle()" class="pixel-btn px-2 py-1 pixel-font text-[6px] min-h-[28px]">RANDOM</button>
+            </div>
+          </div>
+
+          <!-- Quick Topic Picker Strip -->
+          <div class="flex gap-1 overflow-x-auto custom-scroll py-0.5 flex-shrink-0">
+            <button onclick="selectPaintTopic('APPLE TREE')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🌳 TREE</button>
+            <button onclick="selectPaintTopic('SWEET FRUIT')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🍓 FRUIT</button>
+            <button onclick="selectPaintTopic('CARAMEL PUDDING')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🍮 PUDDING</button>
+            <button onclick="selectPaintTopic('STRAWBERRY CAKE')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🎂 CAKE</button>
+            <button onclick="selectPaintTopic('STORY BOOK')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">📖 BOOK</button>
+            <button onclick="selectPaintTopic('HEART & CAT')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🐱 CAT</button>
+            <button onclick="selectPaintTopic('RED CAFE RACER')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🏍️ BIKE</button>
+            <button onclick="selectPaintTopic('SUNFLOWER')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🌻 FLOWER</button>
+            <button onclick="selectPaintTopic('BOBA CUP')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🧋 BOBA</button>
+            <button onclick="selectPaintTopic('ICE CREAM')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🍦 CONE</button>
+            <button onclick="selectPaintTopic('COZY HOUSE')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🏠 HOUSE</button>
+            <button onclick="selectPaintTopic('STARRY NIGHT')" class="flex-shrink-0 bg-white border border-[#3d2331] rounded-full px-2 py-0.5 pixel-font text-[5.5px] active:bg-[#ffe5ec]">🌙 NIGHT</button>
+          </div>
+
+          <div class="flex-1 grid grid-cols-2 gap-1.5 min-h-0">
+            <div class="pixel-box bg-white flex flex-col overflow-hidden relative touch-none">
+              <div class="bg-[#ff8fab] text-white px-1.5 py-0.5 pixel-font text-[6px] text-center">SAYANG'S CANVAS</div>
+              <canvas id="paintCanvas" width="450" height="450" class="flex-1 w-full h-full block cursor-crosshair"></canvas>
+            </div>
+            <div class="pixel-box bg-white flex flex-col overflow-hidden relative">
+              <div class="bg-[#3a86ff] text-white px-1.5 py-0.5 pixel-font text-[6px] text-center">FAHMI'S CANVAS</div>
+              <canvas id="fahmiPaintCanvas" width="450" height="450" class="flex-1 w-full h-full block"></canvas>
+            </div>
+          </div>
+
+          <div class="pixel-box p-1.5 bg-white flex items-center justify-between gap-1">
+            <div class="flex items-center gap-1">
+              <button onclick="setPaintColor('#3d2331')" class="w-4 h-4 rounded-full bg-[#3d2331] border border-[#3d2331]" title="Ink"></button>
+              <button onclick="setPaintColor('#ff4d6d')" class="w-4 h-4 rounded-full bg-[#ff4d6d] border border-[#3d2331]" title="Red"></button>
+              <button onclick="setPaintColor('#ff8fab')" class="w-4 h-4 rounded-full bg-[#ff8fab] border border-[#3d2331]" title="Pink"></button>
+              <button onclick="setPaintColor('#ffb703')" class="w-4 h-4 rounded-full bg-[#ffb703] border border-[#3d2331]" title="Gold"></button>
+              <button onclick="setPaintColor('#2a9d8f')" class="w-4 h-4 rounded-full bg-[#2a9d8f] border border-[#3d2331]" title="Green"></button>
+              <button onclick="setPaintColor('#3a86ff')" class="w-4 h-4 rounded-full bg-[#3a86ff] border border-[#3d2331]" title="Blue"></button>
+              <button onclick="setPaintColor('#7f4f24')" class="w-4 h-4 rounded-full bg-[#7f4f24] border border-[#3d2331]" title="Brown"></button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="clearPaintCanvas()" class="pixel-btn-cream px-2 py-1 pixel-font text-[6px]">CLEAR</button>
+              <button onclick="gradePaintBattle()" class="pixel-btn px-2 py-1 pixel-font text-[6px] min-h-[28px]">GRADE!</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day Transition Modal -->
+        <div id="dayTransitionModal" class="hidden absolute inset-0 bg-[#2b1924]/80 flex items-center justify-center p-3 z-50">
+          <div class="pixel-box p-3 max-w-[290px] w-full bg-[#fff8f3] text-center space-y-2 pop-in">
+            <div id="dayModalTitle" class="pixel-font text-[9px] text-[#d90429]">DAY 2 STARTED! ☀️</div>
+            <div class="w-24 h-36 mx-auto bg-[#ffe5ec] border-2 border-[#3d2331] rounded-lg overflow-hidden">
+              <canvas id="dayTransitionCanvas" width="512" height="768" class="w-full h-full"></canvas>
+            </div>
+            <p id="dayModalDesc" class="retro-text text-lg leading-tight text-[#3d2331]">
+              Good morning sayang! Ready for a brand new day together!
+            </p>
+            <button onclick="closeDayTransitionModal()" class="w-full pixel-btn py-2 pixel-font text-[8px]">
+              CONTINUE ❤️
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Screen Bottom Brand Mark -->
+      <div class="flex items-center justify-between px-1.5 pt-1">
+        <span class="pixel-font text-[7px] text-[#ffb3c6] tracking-widest">POCKET-LOVE 4K COLOR</span>
+        <span class="retro-text text-sm text-[#ffd6e0]">♥ SAYANG EDITION</span>
+      </div>
+    </div>
+
+    <!-- Hardware Controls Bar -->
+    <div class="flex items-center justify-between px-3 pt-2 pb-0.5">
+      <div class="flex items-center gap-1.5">
+        <button onclick="spawnFloatingHearts(5)" class="bg-[#7a3b52] border-2 border-[#3d2331] rounded-full px-3 py-1 pixel-font text-[7px] text-white active:scale-95">
+          ♥ SEND LOVE
+        </button>
+      </div>
+      <div class="flex gap-2 items-center">
+        <button onclick="triggerConsoleB()" class="w-8 h-8 rounded-full bg-[#d90429] border-2 border-[#3d2331] shadow-[0_2px_0_#3d2331] pixel-font text-[8px] text-white active:translate-y-0.5">
+          B
+        </button>
+        <button onclick="triggerConsoleA()" class="w-8 h-8 rounded-full bg-[#d90429] border-2 border-[#3d2331] shadow-[0_2px_0_#3d2331] pixel-font text-[8px] text-white active:translate-y-0.5">
+          A
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. RETRO CHIPTUNE SOUND ENGINE
+       ========================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.08, type = 'square', vol = 0.06, slideTo = null) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.06, 'square', 0.05, 680),
+      heart: () => {
+        playTone(587.33, 0.08, 'triangle', 0.08);
+        setTimeout(() => playTone(880, 0.14, 'triangle', 0.08), 70);
+      },
+      nearMiss: () => {
+        playTone(440, 0.07, 'square', 0.06, 880);
+        setTimeout(() => playTone(1046.5, 0.12, 'triangle', 0.07), 65);
+      },
+      panic: () => playTone(320, 0.12, 'sawtooth', 0.05, 190),
+      crash: () => playTone(160, 0.25, 'sawtooth', 0.08, 55),
+      sleep: () => {
+        playTone(523.25, 0.14, 'triangle', 0.07);
+        setTimeout(() => playTone(440, 0.16, 'triangle', 0.07), 120);
+        setTimeout(() => playTone(659.25, 0.22, 'triangle', 0.08), 260);
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = soundEnabled ? '🔊 ON' : '🔇 OFF';
+      if (soundEnabled) sfx.heart();
+    }
+
+    /* ==========================================================================
+       2. GLOBAL CHARACTER & FIT STATE
+       ========================================================================== */
+    const EXPRESSIONS = {
+      HAPPY: 'happy',
+      BLUSH: 'blush',
+      WINK: 'wink',
+      SHOCKED: 'shocked',
+      RELIEVED: 'relieved',
+      POUTY: 'pouty',
+      ANGRY: 'angry',
+      SLEEPY: 'sleepy'
+    };
+
+    let currentMode = 'menu';
+    let animFrame = 0;
+    let lovePoints = 100;
+    let fullness = 75;
+    let weightKg = 69;
+    let bodyState = 'FIT';
+    let dayCount = 1;
+    let unfedDays = 0;
+    let workoutReps = 0;
+
+    let menuExpression = EXPRESSIONS.HAPPY;
+    let careExpression = EXPRESSIONS.HAPPY;
+    let dateExpression = EXPRESSIONS.HAPPY;
+    let chatExpression = EXPRESSIONS.HAPPY;
+    let makeoverExpression = EXPRESSIONS.HAPPY;
+    let puddingExpression = EXPRESSIONS.HAPPY;
+    let hugsExpression = EXPRESSIONS.HAPPY;
+    let karaokeExpression = EXPRESSIONS.HAPPY;
+    let paintExpression = EXPRESSIONS.HAPPY;
+
+    let faceTapStreak = 0;
+    let faceTapResetTimer = null;
+    let angryOverrideUntil = 0;
+
+    const styleState = {
+      hairStyle: 'curtain',
+      hairColor: '#16141c',
+      outfit: 'polo',
+      noShirt: false,
+      pantsStyle: 'jeans',
+      noPants: false,
+      shoeStyle: 'sneakers',
+      accessory: 'none',
+      pose: 'stand'
+    };
+
+    function getEffectiveExpression(baseExpr) {
+      if (Date.now() < angryOverrideUntil) return EXPRESSIONS.ANGRY;
+      return baseExpr;
+    }
+
+    function registerFaceTap(source) {
+      faceTapStreak++;
+      clearTimeout(faceTapResetTimer);
+      faceTapResetTimer = setTimeout(() => { faceTapStreak = 0; }, 1600);
+
+      if (faceTapStreak >= 5) {
+        angryOverrideUntil = Date.now() + 2600;
+        sfx.panic();
+        if (source === 'menu') {
+          document.getElementById('menuSpeechBubble').innerHTML =
+            `<p class="retro-text text-lg leading-tight text-[#d90429]">"Heyy! Stop poking my face non-stop sayang, my cheeks hurt! 😤"</p>`;
+        } else if (source === 'care') {
+          document.getElementById('careSpeechText').textContent = '"Stop spamming my face sayang!! Feed me pudding instead 😤"';
+        } else if (source === 'makeover') {
+          document.getElementById('makeoverReactionText').textContent = '"Ouchh! Don\'t poke my face so hard, pick an outfit instead 😤"';
+        }
+      } else {
+        sfx.heart();
+        addLove(2);
+        spawnFloatingHearts(2);
+      }
+      renderAllCharacterCanvases();
+    }
+
+    function addLove(amount) {
+      lovePoints = Math.min(999, lovePoints + amount);
+      document.getElementById('lovePointsDisplay').textContent = lovePoints + '%';
+    }
+
+    function spawnFloatingHearts(count = 4) {
+      const lcd = document.getElementById('lcdScreen');
+      const icons = ['❤️', '💕', '💖', '✨'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'floating-heart text-lg';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = (20 + Math.random() * 60) + '%';
+          el.style.bottom = (22 + Math.random() * 28) + '%';
+          lcd.appendChild(el);
+          setTimeout(() => el.remove(), 2600);
+        }, i * 130);
+      }
+    }
+
+    function recalcBodyState() {
+      if (weightKg >= 88) bodyState = 'SUPER_FAT';
+      else if (weightKg >= 78) bodyState = 'FAT';
+      else if (weightKg <= 58) bodyState = 'SKINNY';
+      else bodyState = 'FIT';
+
+      const hudBadge = document.getElementById('hudBodyBadge');
+      if (hudBadge) {
+        if (bodyState === 'SUPER_FAT') {
+          hudBadge.textContent = '🍔 CHUBBY+';
+          hudBadge.style.color = '#d90429';
+        } else if (bodyState === 'FAT') {
+          hudBadge.textContent = '🍮 CHUBBY';
+          hudBadge.style.color = '#e07a5f';
+        } else if (bodyState === 'SKINNY') {
+          hudBadge.textContent = '🪶 SLIM';
+          hudBadge.style.color = '#3a86ff';
+        } else {
+          hudBadge.textContent = '💪 FIT';
+          hudBadge.style.color = '#2a9d8f';
+        }
+      }
+      const dayBadge = document.getElementById('hudDayBadge');
+      if (dayBadge) dayBadge.textContent = `☀️ D${dayCount}`;
+    }
+
+    function updateCareHud() {
+      recalcBodyState();
+      const dayTag = document.getElementById('careDayTag');
+      if (dayTag) dayTag.textContent = `Day ${dayCount} • ${bodyState.replace('_', ' ')}`;
+      const wBadge = document.getElementById('careWeightBadge');
+      if (wBadge) wBadge.textContent = `WEIGHT: ${weightKg}KG`;
+      const bodyLabel = document.getElementById('careBodyStatusLabel');
+      if (bodyLabel) bodyLabel.textContent = `BODY: ${bodyState.replace('_', ' ')}`;
+      const fullLabel = document.getElementById('careFullnessLabel');
+      if (fullLabel) fullLabel.textContent = `FULL: ${fullness}%`;
+      const unfedBadge = document.getElementById('unfedStreakBadge');
+      if (unfedBadge) {
+        unfedBadge.textContent = unfedDays > 0 ? `HUNGRY ${unfedDays}D` : 'FED';
+        unfedBadge.style.background = unfedDays > 0 ? '#ffb3c6' : '#80ed99';
+      }
+    }
+
+    /* ==========================================================================
+       3. 4K PIXEL-ART CHARACTER & SCENIC RENDERER
+       ========================================================================== */
+    function shadeHex(hex, percent) {
+      const num = parseInt(hex.replace('#', ''), 16);
+      const amt = Math.round(2.55 * percent);
+      const R = Math.max(0, Math.min(255, (num >> 16) + amt));
+      const G = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amt));
+      const B = Math.max(0, Math.min(255, (num & 0x0000FF) + amt));
+      return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+    }
+
+    function drawDateSceneBackdrop(ctx, W, H, sceneType) {
+      ctx.imageSmoothingEnabled = false;
+      const themes = {
+        cafe: { skyTop: '#ffd6e0', skyBot: '#ffe5ec', floor: '#d4a373', accent: '#ff8fab' },
+        rooftop: { skyTop: '#ff9e00', skyBot: '#ffccd5', floor: '#4a4e69', accent: '#ffb703' },
+        bookstore: { skyTop: '#ede0d4', skyBot: '#e6ccb2', floor: '#b08968', accent: '#7f4f24' },
+        nightride: { skyTop: '#1d1e2c', skyBot: '#3d348b', floor: '#2b2d42', accent: '#ff4d6d' },
+        stargaze: { skyTop: '#10002b', skyBot: '#3c096c', floor: '#240046', accent: '#ffd166' },
+        rain: { skyTop: '#8ecae6', skyBot: '#bde0fe', floor: '#5c677d', accent: '#219ebc' },
+        kitchen: { skyTop: '#fff3b0', skyBot: '#ffe5ec', floor: '#e09f3e', accent: '#e07a5f' },
+        fort: { skyTop: '#cdb4db', skyBot: '#ffc8dd', floor: '#9d4edd', accent: '#ffbe0b' },
+        ramen: { skyTop: '#2b1924', skyBot: '#6d2e46', floor: '#3d2331', accent: '#f77f00' },
+        beach: { skyTop: '#90e0ef', skyBot: '#caf0f8', floor: '#ffd166', accent: '#00b4d8' },
+        carnival: { skyTop: '#ff758f', skyBot: '#ffb3c6', floor: '#4a4e69', accent: '#ffb703' },
+        bonfire: { skyTop: '#1b263b', skyBot: '#415a77', floor: '#e09f3e', accent: '#f77f00' },
+        lanterns: { skyTop: '#14213d', skyBot: '#3d348b', floor: '#2b2d42', accent: '#fca311' },
+        sakura: { skyTop: '#ffccd5', skyBot: '#fff0f3', floor: '#ffb3c6', accent: '#ff4d6d' },
+        aurora: { skyTop: '#0b132b', skyBot: '#1c2541', floor: '#3a506b', accent: '#6fffe9' }
+      };
+      const t = themes[sceneType] || themes.cafe;
+
+      const grad = ctx.createLinearGradient(0, 0, 0, H * 0.72);
+      grad.addColorStop(0, t.skyTop);
+      grad.addColorStop(1, t.skyBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H * 0.72);
+
+      // Floor / Ground
+      ctx.fillStyle = t.floor;
+      ctx.fillRect(0, H * 0.72, W, H * 0.28);
+      ctx.fillStyle = '#3d2331';
+      ctx.fillRect(0, H * 0.72, W, 6);
+
+      // Decorative pixel clouds / stars / props
+      if (['nightride', 'stargaze', 'bonfire', 'lanterns', 'aurora', 'ramen'].includes(sceneType)) {
+        ctx.fillStyle = '#fff3b0';
+        for (let i = 0; i < 18; i++) {
+          const sx = ((i * 193) % (W - 40)) + 20;
+          const sy = ((i * 97) % Math.floor(H * 0.55)) + 20;
+          ctx.fillRect(sx, sy, (i % 3 === 0) ? 8 : 5, (i % 3 === 0) ? 8 : 5);
+        }
+        if (sceneType === 'aurora') {
+          ctx.fillStyle = 'rgba(111, 255, 233, 0.32)';
+          ctx.fillRect(W * 0.08, H * 0.14, W * 0.84, 34);
+          ctx.fillStyle = 'rgba(255, 143, 171, 0.28)';
+          ctx.fillRect(W * 0.15, H * 0.22, W * 0.7, 26);
+        }
+        if (sceneType === 'lanterns') {
+          for (let i = 0; i < 7; i++) {
+            const lx = 90 + i * 175;
+            const ly = 70 + (i % 3) * 55;
+            ctx.fillStyle = '#fca311';
+            ctx.fillRect(lx, ly, 26, 34);
+            ctx.fillStyle = '#fff3b0';
+            ctx.fillRect(lx + 6, ly + 8, 14, 18);
+          }
+        }
+      } else {
+        // Soft pixel clouds
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.fillRect(90, 75, 110, 26);
+        ctx.fillRect(115, 58, 60, 20);
+        ctx.fillRect(W - 240, 105, 125, 26);
+        ctx.fillRect(W - 210, 88, 65, 20);
+      }
+
+      if (sceneType === 'rain') {
+        ctx.fillStyle = 'rgba(255,255,255,0.6)';
+        for (let i = 0; i < 24; i++) {
+          const rx = (i * 53 + animFrame * 18) % W;
+          const ry = (i * 41 + animFrame * 35) % (H * 0.7);
+          ctx.fillRect(rx, ry, 3, 16);
+        }
+      }
+
+      // Cozy side props (cafe table / lamp / tree)
+      ctx.fillStyle = t.accent;
+      ctx.fillRect(48, H * 0.56, 130, 18);
+      ctx.fillStyle = '#3d2331';
+      ctx.fillRect(105, H * 0.56 + 18, 16, H * 0.16);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(88, H * 0.56 - 22, 46, 22);
+    }
+
+    function drawFahmiPortrait(canvas, expression = EXPRESSIONS.HAPPY, frame = 0, options = {}) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const isFullBody = (
+        canvas.id === 'careSpriteCanvas' ||
+        canvas.id === 'makeoverSpriteCanvas' ||
+        canvas.id === 'dateSpriteCanvas' ||
+        canvas.id === 'dayTransitionCanvas'
+      );
+
+      ctx.clearRect(0, 0, W, H);
+
+      if (canvas.id === 'dateSpriteCanvas' && options.sceneType) {
+        drawDateSceneBackdrop(ctx, W, H, options.sceneType);
+      }
+
+      // 32-unit grid for portrait, 32x48 grid for full-body so legs & shoes fit cleanly!
+      const gridW = 32;
+      const gridH = isFullBody ? 48 : 32;
+      const P = Math.min(W / gridW, H / gridH);
+      const offsetX = (W - gridW * P) / 2;
+      const offsetY = isFullBody ? (H - gridH * P) * 0.65 : (H - gridH * P) / 2;
+
+      const px = (x, y, w, h, color) => {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          Math.round(offsetX + x * P),
+          Math.round(offsetY + y * P),
+          Math.max(1, Math.round(w * P)),
+          Math.max(1, Math.round(h * P))
+        );
+      };
+
+      const hairBase = styleState.hairColor || '#16141c';
+      const hairMid = shadeHex(hairBase, 18);
+      const hairShine = shadeHex(hairBase, 38);
+
+      const C = {
+        outline: '#23141d',
+        hairDark: hairBase,
+        hairMid: hairMid,
+        hairShine: hairShine,
+        skin: '#e09f73',
+        skinLight: '#eeb58d',
+        skinShadow: '#c48156',
+        blush: '#ff6b8b',
+        white: '#ffffff',
+        eyeDark: '#1c1117',
+        poloBlack: '#1f2029',
+        poloStripe: '#f4f4f8',
+        mouthRed: '#d94e67',
+        sweat: '#72efdd',
+        heart: '#ff4d6d',
+        boxerGreen: '#2a9d8f',
+        boxerDark: '#1d6f65'
+      };
+
+      const bobY = (frame % 2 === 1) ? 1 : 0;
+      const pose = isFullBody ? (styleState.pose || 'stand') : 'stand';
+
+      // Body width adjustments based on FIT / SKINNY / FAT / SUPER_FAT
+      const isSuperFat = bodyState === 'SUPER_FAT';
+      const isFat = bodyState === 'FAT' || isSuperFat;
+      const isSkinny = bodyState === 'SKINNY';
+
+      const torsoX = isSuperFat ? 4 : (isFat ? 5 : (isSkinny ? 9 : 7));
+      const torsoW = isSuperFat ? 24 : (isFat ? 22 : (isSkinny ? 14 : 18));
+      const torsoH = isFullBody ? 12 : 8;
+      const torsoTop = 24 + bobY;
+
+      // --- 1. FULL-BODY LEGS, PANTS / GREEN BOXERS & SHOES (ONLY ON FULL-BODY VIEWS) ---
+      if (isFullBody) {
+        const legTop = torsoTop + torsoH;
+        const walkShift = (frame % 2 === 1) ? 1 : 0;
+        const leftLegY = legTop - (pose === 'flex' ? 1 : 0);
+        const rightLegY = legTop - walkShift;
+        const legW = isSuperFat ? 6 : (isFat ? 5 : (isSkinny ? 3 : 4));
+        const leftLegX = isSuperFat ? 8 : (isFat ? 9 : (isSkinny ? 11 : 10));
+        const rightLegX = isSuperFat ? 18 : (isFat ? 18 : (isSkinny ? 18 : 18));
+
+        // Hip / Waistband
+        if (styleState.noPants) {
+          px(torsoX + 1, legTop - 1, torsoW - 2, 3, C.boxerDark);
+          px(torsoX + 1, legTop, torsoW - 2, 3, C.boxerGreen);
+          // Green Boxer Legs + Bare Skin Lower Legs
+          px(leftLegX, leftLegY, legW, 4, C.boxerGreen);
+          px(rightLegX, rightLegY, legW, 4, C.boxerGreen);
+          px(leftLegX, leftLegY + 3, legW, 1, C.boxerDark);
+          px(rightLegX, rightLegY + 3, legW, 1, C.boxerDark);
+          px(leftLegX, leftLegY + 4, legW, 5, C.skin);
+          px(rightLegX, rightLegY + 4, legW, 5, C.skin);
+        } else {
+          const pStyle = styleState.pantsStyle || 'jeans';
+          let pantCol = '#274c77';
+          let pantTrim = '#6096ba';
+          if (pStyle === 'joggers') { pantCol = '#4a4e69'; pantTrim = '#ffffff'; }
+          else if (pStyle === 'cargos') { pantCol = '#588157'; pantTrim = '#3a5a40'; }
+          else if (pStyle === 'slacks') { pantCol = '#2b2d42'; pantTrim = '#1a1b26'; }
+          else if (pStyle === 'shorts') { pantCol = '#ff758f'; pantTrim = '#ff4d6d'; }
+
+          px(torsoX + 1, legTop - 1, torsoW - 2, 2, pantCol);
+
+          if (pStyle === 'shorts') {
+            px(leftLegX, leftLegY, legW, 4, pantCol);
+            px(rightLegX, rightLegY, legW, 4, pantCol);
+            px(leftLegX, leftLegY + 3, legW, 1, pantTrim);
+            px(rightLegX, rightLegY + 3, legW, 1, pantTrim);
+            px(leftLegX, leftLegY + 4, legW, 5, C.skin);
+            px(rightLegX, rightLegY + 4, legW, 5, C.skin);
+          } else {
+            px(leftLegX, leftLegY, legW, 9, pantCol);
+            px(rightLegX, rightLegY, legW, 9, pantCol);
+            if (pStyle === 'joggers') {
+              px(leftLegX, leftLegY + 1, 1, 7, pantTrim);
+              px(rightLegX + legW - 1, rightLegY + 1, 1, 7, pantTrim);
+            } else if (pStyle === 'cargos') {
+              px(leftLegX, leftLegY + 3, 2, 3, pantTrim);
+              px(rightLegX + legW - 2, rightLegY + 3, 2, 3, pantTrim);
+            } else {
+              px(leftLegX, leftLegY + 8, legW, 1, pantTrim);
+              px(rightLegX, rightLegY + 8, legW, 1, pantTrim);
+            }
+          }
+        }
+
+        // Footwear
+        const sStyle = styleState.shoeStyle || 'sneakers';
+        const lShoeY = leftLegY + 9;
+        const rShoeY = rightLegY + 9;
+        if (sStyle === 'loafers') {
+          px(leftLegX - 1, lShoeY, legW + 1, 2, '#7f4f24');
+          px(rightLegX, rShoeY, legW + 1, 2, '#7f4f24');
+        } else if (sStyle === 'boots') {
+          px(leftLegX - 1, lShoeY - 1, legW + 1, 3, '#1f2029');
+          px(rightLegX, rShoeY - 1, legW + 1, 3, '#1f2029');
+        } else if (sStyle === 'slides') {
+          px(leftLegX - 1, lShoeY, legW + 1, 2, C.skin);
+          px(leftLegX - 1, lShoeY, legW, 1, '#ff8fab');
+          px(rightLegX, rShoeY, legW + 1, 2, C.skin);
+          px(rightLegX + 1, rShoeY, legW, 1, '#ff8fab');
+        } else if (sStyle === 'socks') {
+          px(leftLegX - 1, lShoeY, legW + 1, 2, '#ffffff');
+          px(leftLegX, lShoeY, legW - 1, 1, '#ff8fab');
+          px(rightLegX, rShoeY, legW + 1, 2, '#ffffff');
+          px(rightLegX + 1, rShoeY, legW - 1, 1, '#ff8fab');
+        } else {
+          // Sneakers
+          px(leftLegX - 1, lShoeY, legW + 1, 2, '#d90429');
+          px(leftLegX - 1, lShoeY + 1, legW + 1, 1, '#ffffff');
+          px(rightLegX, rShoeY, legW + 1, 2, '#d90429');
+          px(rightLegX, rShoeY + 1, legW + 1, 1, '#ffffff');
+        }
+      }
+
+      // --- 2. TORSO & OUTFITS / SHIRTLESS ---
+      if (styleState.noShirt) {
+        px(torsoX, torsoTop, torsoW, torsoH, C.skin);
+        px(torsoX + 2, torsoTop + 3, torsoW - 4, 1, C.skinShadow);
+        px(15, torsoTop + 3, 2, Math.max(3, torsoH - 5), C.skinShadow);
+        if (isFat) {
+          px(torsoX + 3, torsoTop + torsoH - 3, torsoW - 6, 1, C.skinShadow);
+        }
+      } else {
+        const fit = styleState.outfit || 'polo';
+        if (fit === 'hoodie') {
+          px(torsoX, torsoTop, torsoW, torsoH, '#ff8fab');
+          px(torsoX + 3, torsoTop + Math.max(4, torsoH - 5), torsoW - 6, 4, '#fb6f92');
+          px(14, torsoTop + 1, 1, 4, '#ffffff');
+          px(17, torsoTop + 1, 1, 4, '#ffffff');
+        } else if (fit === 'racing') {
+          px(torsoX, torsoTop, torsoW, torsoH, '#d90429');
+          px(15, torsoTop, 2, torsoH, '#1f2029');
+          px(torsoX + 2, torsoTop + 2, torsoW - 4, 2, '#ffffff');
+        } else if (fit === 'sweater') {
+          px(torsoX, torsoTop, torsoW, torsoH, '#f4a261');
+          px(torsoX, torsoTop + torsoH - 2, torsoW, 2, '#fff3b0');
+          px(12, torsoTop, 8, 2, '#fff3b0');
+        } else if (fit === 'blazer') {
+          px(torsoX, torsoTop, torsoW, torsoH, '#2b2d42');
+          px(13, torsoTop, 6, torsoH - 1, '#ffffff');
+          px(15, torsoTop + 1, 2, torsoH - 3, '#d90429');
+        } else {
+          // Signature Black & White Striped Polo
+          px(torsoX, torsoTop, torsoW, torsoH, C.poloBlack);
+          for (let sy = torsoTop + 2; sy < torsoTop + torsoH; sy += 3) {
+            px(torsoX, sy, torsoW, 1, C.poloStripe);
+          }
+          px(12, torsoTop, 8, 2, C.poloStripe);
+        }
+      }
+
+      // --- 3. ARMS & POSES ---
+      const armCol = styleState.noShirt ? C.skin : (
+        styleState.outfit === 'hoodie' ? '#ff8fab' :
+        styleState.outfit === 'racing' ? '#d90429' :
+        styleState.outfit === 'sweater' ? '#f4a261' :
+        styleState.outfit === 'blazer' ? '#2b2d42' : C.skin
+      );
+      const armW = isSkinny ? 1 : 2;
+      const leftArmX = torsoX - armW;
+      const rightArmX = torsoX + torsoW;
+
+      if (pose === 'wave') {
+        px(leftArmX, torsoTop + 1, armW, 7, armCol);
+        px(leftArmX, torsoTop + 7, armW, 2, C.skin);
+        px(rightArmX, torsoTop - 5 + bobY, armW, 7, armCol);
+        px(rightArmX, torsoTop - 7 + bobY, armW, 2, C.skin);
+      } else if (pose === 'flex') {
+        px(leftArmX - 1, torsoTop - 2, armW + 1, 4, armCol);
+        px(leftArmX - 1, torsoTop - 4, armW, 2, C.skin);
+        px(rightArmX, torsoTop - 2, armW + 1, 4, armCol);
+        px(rightArmX + 1, torsoTop - 4, armW, 2, C.skin);
+      } else if (pose === 'heart') {
+        px(leftArmX, torsoTop - 3, armW, 5, armCol);
+        px(leftArmX + 2, torsoTop - 4, 3, 2, C.skin);
+        px(rightArmX, torsoTop - 3, armW, 5, armCol);
+        px(rightArmX - 3, torsoTop - 4, 3, 2, C.skin);
+        px(15, torsoTop - 5, 2, 2, C.heart);
+      } else if (pose === 'peace') {
+        px(leftArmX, torsoTop + 1, armW, 7, armCol);
+        px(rightArmX, torsoTop - 3, armW, 6, armCol);
+        px(rightArmX, torsoTop - 5, 1, 2, C.skin);
+        px(rightArmX + 2, torsoTop - 5, 1, 2, C.skin);
+      } else if (pose === 'shy') {
+        px(leftArmX + 2, torsoTop + 2, armW + 1, 5, armCol);
+        px(rightArmX - 3, torsoTop + 2, armW + 1, 5, armCol);
+      } else {
+        px(leftArmX, torsoTop + 1, armW, 7, armCol);
+        px(leftArmX, torsoTop + 7, armW, 2, C.skin);
+        px(rightArmX, torsoTop + 1, armW, 7, armCol);
+        px(rightArmX, torsoTop + 7, armW, 2, C.skin);
+      }
+
+      // Neck
+      px(isSkinny ? 14 : 13, 21 + bobY, isSkinny ? 4 : 6, 4, C.skinShadow);
+      px(14, 21 + bobY, 4, 3, C.skin);
+
+      // --- 4. BACK HAIR & EARS ---
+      const hStyle = styleState.hairStyle || 'curtain';
+      if (hStyle !== 'bald') {
+        px(7, 6 + bobY, 18, 14, C.hairDark);
+      }
+      px(7, 14 + bobY, 2, 4, C.skinShadow);
+      px(23, 14 + bobY, 2, 4, C.skinShadow);
+
+      // --- 5. FACE SHAPE (Adapts to SKINNY / FIT / FAT / SUPER_FAT) ---
+      const faceX = isSuperFat ? 7 : (isFat ? 8 : (isSkinny ? 10 : 9));
+      const faceW = isSuperFat ? 18 : (isFat ? 16 : (isSkinny ? 12 : 14));
+      px(faceX, 8 + bobY, faceW, 13, C.skin);
+      px(faceX + 1, 21 + bobY, faceW - 2, 2, C.skin);
+      px(12, 23 + bobY, 8, 1, C.skinShadow);
+      px(12, 9 + bobY, 8, 2, C.skinLight);
+
+      if (isSkinny) {
+        px(10, 17 + bobY, 1, 3, C.skinShadow);
+        px(21, 17 + bobY, 1, 3, C.skinShadow);
+      } else if (isFat) {
+        px(11, 22 + bobY, 10, 2, C.skinShadow);
+      }
+
+      // --- 6. HAIRSTYLES ---
+      if (hStyle !== 'bald') {
+        px(8, 4 + bobY, 16, 4, C.hairDark);
+        px(10, 3 + bobY, 12, 2, C.hairDark);
+        px(10, 5 + bobY, 4, 1, C.hairShine);
+        px(18, 5 + bobY, 4, 1, C.hairShine);
+
+        if (hStyle === 'spiky') {
+          px(10, 1 + bobY, 2, 3, C.hairDark);
+          px(15, 0 + bobY, 2, 4, C.hairDark);
+          px(20, 1 + bobY, 2, 3, C.hairDark);
+          px(8, 6 + bobY, 16, 2, C.hairDark);
+        } else if (hStyle === 'messy') {
+          px(7, 5 + bobY, 18, 4, C.hairDark);
+          px(9, 8 + bobY, 4, 2, C.hairDark);
+          px(15, 7 + bobY, 4, 3, C.hairDark);
+          px(20, 8 + bobY, 4, 2, C.hairDark);
+        } else if (hStyle === 'sidepart') {
+          px(11, 4 + bobY, 2, 3, C.skin);
+          px(8, 6 + bobY, 3, 5, C.hairDark);
+          px(13, 6 + bobY, 11, 4, C.hairDark);
+        } else if (hStyle === 'wolfcut') {
+          px(6, 8 + bobY, 3, 13, C.hairDark);
+          px(23, 8 + bobY, 3, 13, C.hairDark);
+          px(15, 5 + bobY, 2, 4, C.skin);
+          px(8, 6 + bobY, 7, 4, C.hairDark);
+          px(17, 6 + bobY, 7, 4, C.hairDark);
+        } else {
+          // Signature Middle-Parted Curtain Bangs
+          px(15, 5 + bobY, 2, 4, C.skin);
+          px(15, 4 + bobY, 2, 1, C.hairMid);
+          px(8, 6 + bobY, 7, 4, C.hairDark);
+          px(7, 8 + bobY, 4, 6, C.hairDark);
+          px(9, 9 + bobY, 3, 2, C.hairDark);
+          px(17, 6 + bobY, 7, 4, C.hairDark);
+          px(21, 8 + bobY, 4, 6, C.hairDark);
+          px(20, 9 + bobY, 3, 2, C.hairDark);
+        }
+      }
+
+      // --- 7. EYEBROWS ---
+      if (expression === EXPRESSIONS.SHOCKED) {
+        px(10, 11 + bobY, 4, 1, C.hairDark);
+        px(18, 11 + bobY, 4, 1, C.hairDark);
+      } else if (expression === EXPRESSIONS.POUTY) {
+        px(10, 13 + bobY, 3, 1, C.hairDark);
+        px(13, 12 + bobY, 1, 1, C.hairDark);
+        px(19, 13 + bobY, 3, 1, C.hairDark);
+        px(18, 12 + bobY, 1, 1, C.hairDark);
+      } else if (expression === EXPRESSIONS.ANGRY) {
+        px(10, 11 + bobY, 2, 1, C.hairDark);
+        px(12, 12 + bobY, 2, 1, C.hairDark);
+        px(20, 11 + bobY, 2, 1, C.hairDark);
+        px(18, 12 + bobY, 2, 1, C.hairDark);
+      } else {
+        px(10, 12 + bobY, 4, 1, C.hairDark);
+        px(18, 12 + bobY, 4, 1, C.hairDark);
+      }
+
+      // --- 8. EYES ---
+      if (expression === EXPRESSIONS.HAPPY || expression === EXPRESSIONS.BLUSH || expression === EXPRESSIONS.ANGRY) {
+        px(11, 14 + bobY, 3, 3, C.eyeDark);
+        px(18, 14 + bobY, 3, 3, C.eyeDark);
+        px(11, 14 + bobY, 1, 1, C.white);
+        px(18, 14 + bobY, 1, 1, C.white);
+      } else if (expression === EXPRESSIONS.WINK) {
+        px(11, 14 + bobY, 3, 3, C.eyeDark);
+        px(11, 14 + bobY, 1, 1, C.white);
+        px(18, 15 + bobY, 3, 1, C.eyeDark);
+        px(18, 14 + bobY, 1, 1, C.eyeDark);
+      } else if (expression === EXPRESSIONS.SHOCKED) {
+        px(10, 13 + bobY, 4, 4, C.white);
+        px(18, 13 + bobY, 4, 4, C.white);
+        px(11, 14 + bobY, 2, 2, C.eyeDark);
+        px(19, 14 + bobY, 2, 2, C.eyeDark);
+      } else if (expression === EXPRESSIONS.RELIEVED || expression === EXPRESSIONS.SLEEPY) {
+        px(11, 14 + bobY, 3, 1, C.eyeDark);
+        px(10, 15 + bobY, 1, 1, C.eyeDark);
+        px(14, 15 + bobY, 1, 1, C.eyeDark);
+        px(18, 14 + bobY, 3, 1, C.eyeDark);
+        px(17, 15 + bobY, 1, 1, C.eyeDark);
+        px(21, 15 + bobY, 1, 1, C.eyeDark);
+      } else if (expression === EXPRESSIONS.POUTY) {
+        px(11, 14 + bobY, 3, 3, C.eyeDark);
+        px(18, 14 + bobY, 3, 3, C.eyeDark);
+        px(11, 14 + bobY, 1, 1, C.white);
+        px(13, 16 + bobY, 1, 1, C.white);
+        px(18, 14 + bobY, 1, 1, C.white);
+        px(20, 16 + bobY, 1, 1, C.white);
+      }
+
+      // --- 9. NOSE & BLUSH CHEEKS ---
+      px(15, 16 + bobY, 2, 1, C.skinShadow);
+      if (expression === EXPRESSIONS.BLUSH || expression === EXPRESSIONS.HAPPY || expression === EXPRESSIONS.RELIEVED) {
+        px(9, 17 + bobY, 3, 1, C.blush);
+        px(20, 17 + bobY, 3, 1, C.blush);
+      }
+
+      // --- 10. MOUTH ---
+      if (expression === EXPRESSIONS.HAPPY || expression === EXPRESSIONS.BLUSH) {
+        px(13, 19 + bobY, 6, 2, C.white);
+        px(12, 18 + bobY, 1, 1, C.outline);
+        px(19, 18 + bobY, 1, 1, C.outline);
+        px(13, 21 + bobY, 6, 1, C.skinShadow);
+      } else if (expression === EXPRESSIONS.WINK) {
+        px(13, 19 + bobY, 5, 1, C.outline);
+        px(18, 18 + bobY, 2, 1, C.outline);
+      } else if (expression === EXPRESSIONS.SHOCKED) {
+        px(14, 18 + bobY, 4, 3, C.mouthRed);
+        px(15, 18 + bobY, 2, 1, C.outline);
+      } else if (expression === EXPRESSIONS.RELIEVED) {
+        px(12, 18 + bobY, 8, 3, C.mouthRed);
+        px(13, 18 + bobY, 6, 1, C.white);
+      } else if (expression === EXPRESSIONS.POUTY || expression === EXPRESSIONS.SLEEPY) {
+        px(14, 19 + bobY, 4, 1, C.outline);
+        px(15, 20 + bobY, 2, 1, C.skinShadow);
+      } else if (expression === EXPRESSIONS.ANGRY) {
+        px(13, 19 + bobY, 6, 1, C.outline);
+        px(12, 20 + bobY, 1, 1, C.outline);
+        px(19, 20 + bobY, 1, 1, C.outline);
+      }
+
+      // --- 11. ACCESSORIES ---
+      const acc = styleState.accessory || 'none';
+      if (acc === 'shades') {
+        px(9, 14 + bobY, 14, 1, '#111116');
+        px(10, 14 + bobY, 5, 3, '#111116');
+        px(17, 14 + bobY, 5, 3, '#111116');
+        px(11, 15 + bobY, 2, 1, '#6096ba');
+        px(18, 15 + bobY, 2, 1, '#6096ba');
+      } else if (acc === 'glasses') {
+        px(10, 13 + bobY, 5, 4, '#ffffff');
+        px(17, 13 + bobY, 5, 4, '#ffffff');
+        px(11, 14 + bobY, 3, 3, C.eyeDark);
+        px(18, 14 + bobY, 3, 3, C.eyeDark);
+        px(15, 14 + bobY, 2, 1, C.outline);
+      } else if (acc === 'cap') {
+        px(8, 3 + bobY, 16, 4, '#d90429');
+        px(14, 6 + bobY, 12, 2, '#ef233c');
+      } else if (acc === 'headset') {
+        px(8, 3 + bobY, 16, 2, '#3a86ff');
+        px(6, 12 + bobY, 2, 6, '#3a86ff');
+        px(24, 12 + bobY, 2, 6, '#3a86ff');
+      } else if (acc === 'crown') {
+        px(11, 1 + bobY, 10, 3, '#ffb703');
+        px(11, 0 + bobY, 2, 1, '#ffb703');
+        px(15, 0 + bobY, 2, 1, '#ffb703');
+        px(19, 0 + bobY, 2, 1, '#ffb703');
+        px(15, 2 + bobY, 2, 1, '#ff4d6d');
+      }
+
+      // --- 12. EXPRESSION FX ---
+      if (expression === EXPRESSIONS.SHOCKED) {
+        const dropOffset = (frame % 2);
+        px(24, 10 + dropOffset, 2, 3, C.sweat);
+        px(5, 12 + dropOffset, 2, 2, C.sweat);
+      } else if (expression === EXPRESSIONS.BLUSH) {
+        const floatOff = (frame % 2);
+        px(4, 7 - floatOff, 1, 1, C.heart);
+        px(6, 7 - floatOff, 1, 1, C.heart);
+        px(4, 8 - floatOff, 3, 1, C.heart);
+        px(5, 9 - floatOff, 1, 1, C.heart);
+
+        px(26, 6 + floatOff, 1, 1, C.heart);
+        px(28, 6 + floatOff, 1, 1, C.heart);
+        px(26, 7 + floatOff, 3, 1, C.heart);
+        px(27, 8 + floatOff, 1, 1, C.heart);
+      } else if (expression === EXPRESSIONS.ANGRY) {
+        px(23, 7 + bobY, 1, 3, '#ff4d6d');
+        px(22, 8 + bobY, 3, 1, '#ff4d6d');
+      }
+    }
+
+    /* ==========================================================================
+       4. GLOBAL NAVIGATION, RENDER LOOP & DAY PROGRESSION
+       ========================================================================== */
+    function renderAllCharacterCanvases() {
+      drawFahmiPortrait(document.getElementById('menuSpriteCanvas'), getEffectiveExpression(menuExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('careSpriteCanvas'), getEffectiveExpression(careExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('makeoverSpriteCanvas'), getEffectiveExpression(makeoverExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('puddingFahmiCanvas'), getEffectiveExpression(puddingExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('hugsFahmiCanvas'), getEffectiveExpression(hugsExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('karaokeFahmiCanvas'), getEffectiveExpression(karaokeExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('paintFahmiCanvas'), getEffectiveExpression(paintExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('chatHeaderCanvas'), getEffectiveExpression(chatExpression), animFrame);
+      drawFahmiPortrait(document.getElementById('chatPopupCanvas'), getEffectiveExpression(chatExpression), animFrame);
+
+      if (currentMode === 'date') {
+        const ch = DATE_CHAPTERS[currentDateChapterIdx] || DATE_CHAPTERS[0];
+        drawFahmiPortrait(
+          document.getElementById('dateSpriteCanvas'),
+          getEffectiveExpression(dateExpression),
+          animFrame,
+          { sceneType: ch.sceneType }
+        );
+      }
+      if (currentMode === 'bike') {
+        drawFahmiPortrait(document.getElementById('bikeFaceCanvas'), getEffectiveExpression(bikeState.expression), animFrame);
+      }
+    }
+
+    setInterval(() => {
+      animFrame = (animFrame + 1) % 4;
+      renderAllCharacterCanvases();
+    }, 420);
+
+    function updateTopNavHighlight(activeKey) {
+      ['menu', 'care', 'makeover', 'date', 'bike', 'pudding', 'hugs', 'chat'].forEach((key) => {
+        const btn = document.getElementById('nav-' + key);
+        if (!btn) return;
+        if (key === activeKey) {
+          btn.style.background = '#ff8fab';
+          btn.style.color = '#ffffff';
+        } else {
+          btn.style.background = '#fff2f7';
+          btn.style.color = '#3d2331';
+        }
+      });
+    }
+
+    function hideAllViews() {
+      ['menuView', 'careView', 'makeoverView', 'dateView', 'bikeView', 'puddingView', 'hugsView', 'karaokeView', 'paintView', 'chatView'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function startMode(mode) {
+      sfx.click();
+      currentMode = mode;
+      updateTopNavHighlight(mode);
+      hideAllViews();
+      stopBikeLoop();
+      stopKaraokeLoop();
+      stopPaintTimer();
+
+      if (mode === 'care') {
+        document.getElementById('screenTitle').textContent = 'FEED & FIT 🍗💪';
+        document.getElementById('careView').classList.remove('hidden');
+        updateCareHud();
+      } else if (mode === 'makeover') {
+        document.getElementById('screenTitle').textContent = '4K FIT STUDIO 👕';
+        document.getElementById('makeoverView').classList.remove('hidden');
+      } else if (mode === 'date') {
+        document.getElementById('screenTitle').textContent = 'DATE CHAPTERS 💕';
+        document.getElementById('dateView').classList.remove('hidden');
+        initDateMode();
+      } else if (mode === 'bike') {
+        document.getElementById('screenTitle').textContent = 'RED CAFE RACER 🏍️';
+        document.getElementById('bikeView').classList.remove('hidden');
+        initBikeMode();
+      } else if (mode === 'pudding') {
+        document.getElementById('screenTitle').textContent = 'CARAMEL PUDDING 🍮';
+        document.getElementById('puddingView').classList.remove('hidden');
+        initPuddingMode();
+      } else if (mode === 'hugs') {
+        document.getElementById('screenTitle').textContent = 'PIXEL CAKE MAKER 🎂';
+        document.getElementById('hugsView').classList.remove('hidden');
+        initCakeMode();
+      } else if (mode === 'karaoke') {
+        document.getElementById('screenTitle').textContent = 'KARAOKE DUET 🎤';
+        document.getElementById('karaokeView').classList.remove('hidden');
+        initKaraokeMode();
+      } else if (mode === 'paint') {
+        document.getElementById('screenTitle').textContent = 'ART DUEL 🎨';
+        document.getElementById('paintView').classList.remove('hidden');
+        initPaintMode();
+      } else if (mode === 'chat') {
+        document.getElementById('screenTitle').textContent = 'POCKET CHAT 💬';
+        document.getElementById('chatView').classList.remove('hidden');
+        initChatMode();
+      }
+      renderAllCharacterCanvases();
+    }
+
+    function goHome() {
+      sfx.click();
+      stopBikeLoop();
+      stopKaraokeLoop();
+      stopPaintTimer();
+      currentMode = 'menu';
+      updateTopNavHighlight('menu');
+      hideAllViews();
+      document.getElementById('menuView').classList.remove('hidden');
+      document.getElementById('screenTitle').textContent = '✨ MISS YOU EDITION ✨';
+      menuExpression = EXPRESSIONS.HAPPY;
+      renderAllCharacterCanvases();
+    }
+
+    const menuQuotes = [
+      { expr: EXPRESSIONS.BLUSH, text: '"Hehe stop poking my cheek sayang, I\'m blushing!"' },
+      { expr: EXPRESSIONS.WINK, text: '"You look super cute today by the way 😉"' },
+      { expr: EXPRESSIONS.POUTY, text: '"Come play a mode with me, I missed hanging out with you!"' },
+      { expr: EXPRESSIONS.RELIEVED, text: '"Whenever you miss me, just open this pocket version of me!"' },
+      { expr: EXPRESSIONS.HAPPY, text: '"Ready for caramel pudding, cake, or a red cafe racer ride?"' }
+    ];
+    let menuQuoteIdx = 0;
+
+    function pokeMenuFahmi() {
+      sfx.heart();
+      addLove(5);
+      spawnFloatingHearts(3);
+      const q = menuQuotes[menuQuoteIdx % menuQuotes.length];
+      menuQuoteIdx++;
+      menuExpression = q.expr;
+      document.getElementById('menuSpeechBubble').innerHTML =
+        `<p class="retro-text text-lg leading-tight text-[#3d2331]">${q.text}</p>`;
+      renderAllCharacterCanvases();
+    }
+
+    function triggerConsoleA() {
+      if (currentMode === 'menu') pokeMenuFahmi();
+      else if (currentMode === 'chat') sendStickerHeart();
+      else { sfx.heart(); spawnFloatingHearts(2); }
+    }
+
+    function triggerConsoleB() {
+      if (currentMode !== 'menu') goHome();
+      else sfx.click();
+    }
+
+    function advanceDayTransition(reason) {
+      dayCount++;
+      let title = `DAY ${dayCount} STARTED! ☀️`;
+      let desc = 'Good morning sayang! Ready for another cozy day together?';
+
+      if (reason === 'sleep') {
+        sfx.sleep();
+        fullness = Math.min(100, fullness + 15);
+        menuExpression = EXPRESSIONS.RELIEVED;
+        careExpression = EXPRESSIONS.RELIEVED;
+        title = `GOOD MORNING! DAY ${dayCount} ☀️`;
+        desc = '"Slept so well dreaming of you, sayang! Ready for today?"';
+      } else {
+        sfx.panic();
+        unfedDays++;
+        fullness = Math.max(0, fullness - 35);
+        weightKg = Math.max(48, weightKg - 5);
+        recalcBodyState();
+        if (bodyState === 'SKINNY') {
+          careExpression = EXPRESSIONS.POUTY;
+          menuExpression = EXPRESSIONS.POUTY;
+          title = `DAY ${dayCount} • HUNGRY & SLIM 🥺`;
+          desc = `"Sayang you skipped feeding me (${weightKg}kg)! My tummy is rumbling, feed me pudding please!"`;
+        } else {
+          careExpression = EXPRESSIONS.POUTY;
+          title = `DAY ${dayCount} • SKIPPED MEAL 🍽️`;
+          desc = `"Skipped to Day ${dayCount}! Weight is now ${weightKg}kg (${fullness}% full)."`;
+        }
+      }
+
+      updateCareHud();
+      renderAllCharacterCanvases();
+
+      document.getElementById('dayModalTitle').textContent = title;
+      document.getElementById('dayModalDesc').textContent = desc;
+      document.getElementById('dayTransitionModal').classList.remove('hidden');
+      drawFahmiPortrait(
+        document.getElementById('dayTransitionCanvas'),
+        getEffectiveExpression(careExpression),
+        animFrame
+      );
+    }
+
+    function closeDayTransitionModal() {
+      sfx.click();
+      document.getElementById('dayTransitionModal').classList.add('hidden');
+    }
+
+    /* ==========================================================================
+       5. MODE 1B: FEED & FIT (POU & WORKOUT GYM)
+       ========================================================================== */
+    function feedFahmiItem(type, fullGain, kgDelta, label) {
+      sfx.heart();
+      unfedDays = 0;
+      fullness = Math.min(100, fullness + fullGain);
+      weightKg = Math.max(48, Math.min(105, weightKg + kgDelta));
+      addLove(5);
+      spawnFloatingHearts(3);
+      updateCareHud();
+
+      if (kgDelta < 0) {
+        careExpression = EXPRESSIONS.WINK;
+        document.getElementById('careSpeechText').textContent =
+          `"Fresh ${label}! Feeling super light and energized at ${weightKg}kg! 😉"`;
+      } else if (bodyState === 'SUPER_FAT' || bodyState === 'FAT') {
+        careExpression = EXPRESSIONS.BLUSH;
+        document.getElementById('careSpeechText').textContent =
+          `"Hehe ${label} is so yummy sayang! My cheeks are getting super chubby (${weightKg}kg) 🥰"`;
+      } else {
+        careExpression = EXPRESSIONS.RELIEVED;
+        document.getElementById('careSpeechText').textContent =
+          `"Mmm ${label}! Thank you for feeding me sayang, I feel amazing (${weightKg}kg)! 😄"`;
+      }
+      renderAllCharacterCanvases();
+    }
+
+    function openWorkoutPanel() {
+      sfx.click();
+      document.getElementById('workoutMiniPanel').classList.remove('hidden');
+      careExpression = EXPRESSIONS.WINK;
+      document.getElementById('careSpeechText').textContent = '"Let\'s get a pump together sayang! Tap an exercise!"';
+      renderAllCharacterCanvases();
+    }
+
+    function closeWorkoutPanel() {
+      sfx.click();
+      document.getElementById('workoutMiniPanel').classList.add('hidden');
+    }
+
+    function doWorkoutRep(exerciseName, effortPct, kgLoss) {
+      sfx.click();
+      workoutReps++;
+      weightKg = Math.max(52, weightKg - kgLoss);
+      fullness = Math.max(10, fullness - 8);
+      addLove(4);
+      updateCareHud();
+
+      const progress = Math.min(100, (workoutReps % 5) * 25 || 100);
+      document.getElementById('workoutRepsCount').textContent = workoutReps;
+      document.getElementById('workoutProgressBar').style.width = progress + '%';
+
+      const prevPose = styleState.pose;
+      styleState.pose = 'flex';
+      careExpression = EXPRESSIONS.RELIEVED;
+      document.getElementById('careSpeechText').textContent =
+        `"${exerciseName} done! Weight: ${weightKg}kg (${bodyState.replace('_', ' ')}) 💪🔥"`;
+      renderAllCharacterCanvases();
+      setTimeout(() => {
+        styleState.pose = prevPose;
+        renderAllCharacterCanvases();
+      }, 900);
+    }
+
+    /* ==========================================================================
+       6. MODE 4: 4K FIT & STYLE STUDIO
+       ========================================================================== */
+    function setHairStyle(style) {
+      sfx.click();
+      styleState.hairStyle = style;
+      makeoverExpression = EXPRESSIONS.WINK;
+      document.getElementById('makeoverReactionText').textContent =
+        style === 'bald'
+          ? '"WAIT—you shaved my head?! Haha do I still look cute sayang? 😳"'
+          : `"Switched to ${style.toUpperCase()} hair! How does it look, sayang? 😉"`;
+      renderAllCharacterCanvases();
+    }
+
+    function setHairColor(hex) {
+      sfx.click();
+      styleState.hairColor = hex;
+      makeoverExpression = EXPRESSIONS.HAPPY;
+      document.getElementById('makeoverReactionText').textContent = '"Fresh hair dye! You have top-tier stylist taste, sayang ✨"';
+      renderAllCharacterCanvases();
+    }
+
+    function setOutfit(outfit) {
+      sfx.click();
+      styleState.noShirt = false;
+      styleState.outfit = outfit;
+      makeoverExpression = EXPRESSIONS.HAPPY;
+      document.getElementById('makeoverReactionText').textContent = `"Wearing the ${outfit.toUpperCase()} now! Ready for our date 💕"`;
+      renderAllCharacterCanvases();
+    }
+
+    function toggleRemoveShirt() {
+      sfx.heart();
+      styleState.noShirt = !styleState.noShirt;
+      if (styleState.noShirt) {
+        makeoverExpression = EXPRESSIONS.BLUSH;
+        spawnFloatingHearts(3);
+        document.getElementById('makeoverReactionText').textContent =
+          '"W-Whoa sayang, taking my shirt off already?! Stop staring like that 😳💓"';
+      } else {
+        makeoverExpression = EXPRESSIONS.HAPPY;
+        document.getElementById('makeoverReactionText').textContent = '"Shirt back on! Looking sharp again 😊"';
+      }
+      renderAllCharacterCanvases();
+    }
+
+    function setPantsStyle(pStyle) {
+      sfx.click();
+      styleState.noPants = false;
+      styleState.pantsStyle = pStyle;
+      makeoverExpression = EXPRESSIONS.WINK;
+      document.getElementById('makeoverReactionText').textContent = `"${pStyle.toUpperCase()} equipped! Super comfy fit 😎"`;
+      renderAllCharacterCanvases();
+    }
+
+    function toggleRemovePants() {
+      sfx.heart();
+      styleState.noPants = !styleState.noPants;
+      if (styleState.noPants) {
+        makeoverExpression = EXPRESSIONS.BLUSH;
+        spawnFloatingHearts(3);
+        document.getElementById('makeoverReactionText').textContent =
+          '"Ehh?! Good thing I wore my lucky green boxers today sayang! 😳💚"';
+      } else {
+        makeoverExpression = EXPRESSIONS.HAPPY;
+        document.getElementById('makeoverReactionText').textContent = '"Pants back on! Haha you\'re so cheeky sayang 😅"';
+      }
+      renderAllCharacterCanvases();
+    }
+
+    function setShoeStyle(sStyle) {
+      sfx.click();
+      styleState.shoeStyle = sStyle;
+      makeoverExpression = EXPRESSIONS.HAPPY;
+      document.getElementById('makeoverReactionText').textContent = `"Fresh ${sStyle.toUpperCase()} on! Let's go walk around 👟"`;
+      renderAllCharacterCanvases();
+    }
+
+    function setAccessoryStyle(acc) {
+      sfx.click();
+      styleState.accessory = acc;
+      makeoverExpression = acc === 'shades' ? EXPRESSIONS.WINK : EXPRESSIONS.BLUSH;
+      document.getElementById('makeoverReactionText').textContent =
+        acc === 'none'
+          ? '"Clean natural look! Just me and you 💕"'
+          : `"Added ${acc.toUpperCase()}! 10/10 main character energy ✨"`;
+      renderAllCharacterCanvases();
+    }
+
+    function setPoseStyle(pose) {
+      sfx.heart();
+      styleState.pose = pose;
+      makeoverExpression = pose === 'shy' || pose === 'heart' ? EXPRESSIONS.BLUSH : EXPRESSIONS.WINK;
+      document.getElementById('makeoverReactionText').textContent = `"Striking the ${pose.toUpperCase()} pose just for you, sayang! 📸"`;
+      renderAllCharacterCanvases();
+    }
+
+    function randomizeFit() {
+      sfx.heart();
+      const hairs = ['curtain', 'spiky', 'messy', 'sidepart', 'wolfcut'];
+      const colors = ['#16141c', '#7f4f24', '#d4a373', '#ff4d6d', '#3a86ff'];
+      const tops = ['polo', 'hoodie', 'racing', 'sweater', 'blazer'];
+      const pants = ['jeans', 'joggers', 'cargos', 'slacks', 'shorts'];
+      const shoes = ['sneakers', 'loafers', 'boots', 'slides', 'socks'];
+      const accs = ['none', 'shades', 'glasses', 'cap', 'headset', 'crown'];
+      const poses = ['stand', 'wave', 'flex', 'heart', 'peace', 'shy'];
+
+      styleState.noShirt = false;
+      styleState.noPants = false;
+      styleState.hairStyle = hairs[Math.floor(Math.random() * hairs.length)];
+      styleState.hairColor = colors[Math.floor(Math.random() * colors.length)];
+      styleState.outfit = tops[Math.floor(Math.random() * tops.length)];
+      styleState.pantsStyle = pants[Math.floor(Math.random() * pants.length)];
+      styleState.shoeStyle = shoes[Math.floor(Math.random() * shoes.length)];
+      styleState.accessory = accs[Math.floor(Math.random() * accs.length)];
+      styleState.pose = poses[Math.floor(Math.random() * poses.length)];
+
+      makeoverExpression = EXPRESSIONS.RELIEVED;
+      spawnFloatingHearts(3);
+      document.getElementById('makeoverReactionText').textContent = '"Surprise mystery fit unlocked! What do you rate it out of 10? 😄"';
+      renderAllCharacterCanvases();
+    }
+
+    /* ==========================================================================
+       7. MODE 1: DATE CHAPTERS (4 SEASONS • 20 CHAPTERS)
+       ========================================================================== */
+    const DATE_CHAPTERS = [
+      // SEASON 1: SWEET CAFE (Chapters 1 - 5)
+      {
+        season: 1, seasonTitle: 'S1 • SWEET CAFE', num: 1,
+        sceneType: 'cafe', sceneLabel: 'Sunset Dessert Cafe', sceneIcon: '🍮',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Excited 😊', reactionBadge: '✨ SO HAPPY TO SEE YOU ✨',
+        text: '"Hey sayang! I saved the coziest corner table for us. What dessert should we order first?"',
+        choices: [
+          { label: '🍮 "Caramel pudding & crème brûlée!"', feedback: 'Best choice ever! +15💕', love: 15 },
+          { label: '🥺 "I just wanted to look at you first"', feedback: 'Fahmi blushed! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 1, seasonTitle: 'S1 • SWEET CAFE', num: 2,
+        sceneType: 'cafe', sceneLabel: 'Sharing Sweet Spoons', sceneIcon: '🥄',
+        expr: EXPRESSIONS.BLUSH, moodTag: 'Shy 🥰', reactionBadge: '💓 HEART RATE +200%',
+        text: '"Crack the caramelized sugar top first! Say ahh sayang, let me feed you the sweetest bite."',
+        choices: [
+          { label: '😋 "Ahh~ Mmm so good!"', feedback: 'So adorable! +15💕', love: 15 },
+          { label: '😉 "Now your turn, open up!"', feedback: 'Hehe happy grin! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 1, seasonTitle: 'S1 • SWEET CAFE', num: 3,
+        sceneType: 'bookstore', sceneLabel: 'Corner Cozy Bookstore', sceneIcon: '📚',
+        expr: EXPRESSIONS.WINK, moodTag: 'Playful 😉', reactionBadge: '📖 BOOKSHOP DATE',
+        text: '"After dessert we wandered into this quiet indie bookstore. Pick a book and I\'ll read a chapter to you!"',
+        choices: [
+          { label: '💌 "A cute romance story!"', feedback: 'Just like us! +15💕', love: 15 },
+          { label: '🎨 "An art & travel sketchbook!"', feedback: 'Future trips! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 1, seasonTitle: 'S1 • SWEET CAFE', num: 4,
+        sceneType: 'rooftop', sceneLabel: 'Golden Hour Rooftop', sceneIcon: '🌇',
+        expr: EXPRESSIONS.RELIEVED, moodTag: 'Warm 😄', reactionBadge: '🌅 GOLDEN SUNSET VIBES',
+        text: '"Look at that golden sunset sky, sayang. Honestly though, the view beside me is way prettier."',
+        choices: [
+          { label: '📸 "Let\'s snap a sunset selfie!"', feedback: 'New lockscreen! +20💕', love: 20 },
+          { label: '🥰 "Smooth talker, Fahmi!"', feedback: 'Always for you! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 1, seasonTitle: 'S1 • SWEET CAFE', num: 5,
+        sceneType: 'nightride', sceneLabel: 'City Lights Cafe Racer', sceneIcon: '🏍️',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Adventurous 😎', reactionBadge: '🏁 SEASON 1 FINALE',
+        text: '"Hop on the red cafe racer! Hold onto my waist tight as we cruise under the warm city lights."',
+        choices: [
+          { label: '🤗 "Holding tight! Let\'s go!"', feedback: 'Season 2 Unlocked! +25💕', love: 25 },
+          { label: '💨 "Take the scenic route!"', feedback: 'Season 2 Unlocked! +25💕', love: 25 }
+        ]
+      },
+
+      // SEASON 2: RAINY DAYS (Chapters 6 - 10)
+      {
+        season: 2, seasonTitle: 'S2 • RAINY DAYS', num: 6,
+        sceneType: 'rain', sceneLabel: 'Sudden Evening Drizzle', sceneIcon: '☔',
+        expr: EXPRESSIONS.WINK, moodTag: 'Caring 😉', reactionBadge: '☔ UNDER ONE UMBRELLA',
+        text: '"Uh oh, raindrops! Good thing I brought a big umbrella. Come stand closer so your shoulders stay dry."',
+        choices: [
+          { label: '💞 "Link arms under the umbrella"', feedback: 'Cozy warmth! +20💕', love: 20 },
+          { label: '🌧️ "Listen to the rain together"', feedback: 'So peaceful! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 2, seasonTitle: 'S2 • RAINY DAYS', num: 7,
+        sceneType: 'ramen', sceneLabel: 'Steaming Midnight Ramen', sceneIcon: '🍜',
+        expr: EXPRESSIONS.RELIEVED, moodTag: 'Cozy 😄', reactionBadge: '🍜 WARM NOODLE NIGHT',
+        text: '"Nothing beats hot ramen on a rainy night! Here, I gave you the extra soft-boiled egg from my bowl."',
+        choices: [
+          { label: '🥹 "Aww you always give me the best part"', feedback: 'You deserve it! +20💕', love: 20 },
+          { label: '🥢 "Let\'s share the broth!"', feedback: 'Yum!! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 2, seasonTitle: 'S2 • RAINY DAYS', num: 8,
+        sceneType: 'kitchen', sceneLabel: 'Baking Pudding at Home', sceneIcon: '👩‍🍳',
+        expr: EXPRESSIONS.BLUSH, moodTag: 'Playful 🥰', reactionBadge: '🍮 HOMEMADE SWEETNESS',
+        text: '"We tried making caramel pudding from scratch in the kitchen—and you got a tiny dot of cream on your nose!"',
+        choices: [
+          { label: '😜 "Boop cream onto Fahmi\'s nose too!"', feedback: 'Cream war!! +20💕', love: 20 },
+          { label: '😊 "Wipe it off with a giggle"', feedback: 'Too cute! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 2, seasonTitle: 'S2 • RAINY DAYS', num: 9,
+        sceneType: 'fort', sceneLabel: 'Fairy-Light Blanket Fort', sceneIcon: '⛺',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Snug 😊', reactionBadge: '✨ MOVIE MARATHON FORT',
+        text: '"Pillows, fairy lights, and rain tapping on the window. What movie are we watching tonight, sayang?"',
+        choices: [
+          { label: '🎬 "Studio Ghibli cozy movie!"', feedback: '10/10 choice! +20💕', love: 20 },
+          { label: '🍿 "Funny comedy so we laugh non-stop"', feedback: 'Best laugh! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 2, seasonTitle: 'S2 • RAINY DAYS', num: 10,
+        sceneType: 'rain', sceneLabel: 'After-Rain Rainbow Promise', sceneIcon: '🌈',
+        expr: EXPRESSIONS.POUTY, moodTag: 'Sentimental 🥺', reactionBadge: '🌈 SEASON 2 FINALE',
+        text: '"Whenever life feels like a rainy day, remember I\'ll always be your shelter, sayang."',
+        choices: [
+          { label: '💖 "You\'re my safe place too, Fahmi"', feedback: 'Season 3 Unlocked! +25💕', love: 25 },
+          { label: '🤗 "Big warm bear hug!"', feedback: 'Season 3 Unlocked! +25💕', love: 25 }
+        ]
+      },
+
+      // SEASON 3: BEACH & CARNIVAL (Chapters 11 - 15)
+      {
+        season: 3, seasonTitle: 'S3 • BEACH & FUN', num: 11,
+        sceneType: 'beach', sceneLabel: 'Turquoise Coastline Drive', sceneIcon: '🏖️',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Excited 😄', reactionBadge: '🌊 OCEAN BREEZE DAY',
+        text: '"We made it to the beach! Look how clear the water is. Let\'s kick off our shoes and walk along the waves!"',
+        choices: [
+          { label: '🐚 "Collect pretty seashells together!"', feedback: 'Kept as souvenirs! +15💕', love: 15 },
+          { label: '💦 "Splash cold seawater at Fahmi!"', feedback: 'Haha chase begins! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 3, seasonTitle: 'S3 • BEACH & FUN', num: 12,
+        sceneType: 'beach', sceneLabel: 'Iced Coconut & Mango', sceneIcon: '🥥',
+        expr: EXPRESSIONS.WINK, moodTag: 'Chill 😎', reactionBadge: '🍹 TROPICAL TREAT',
+        text: '"Two cold drinks under the beach umbrella! You look glowing in the sunlight, sayang."',
+        choices: [
+          { label: '😎 "Put shades on Fahmi for a cool pic"', feedback: 'Looking slick! +15💕', love: 15 },
+          { label: '🥰 "Best beach date ever!"', feedback: 'So happy! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 3, seasonTitle: 'S3 • BEACH & FUN', num: 13,
+        sceneType: 'carnival', sceneLabel: 'Neon Night Carnival', sceneIcon: '🎡',
+        expr: EXPRESSIONS.RELIEVED, moodTag: 'Hyped 😄', reactionBadge: '🧸 WON A PLUSHIE!',
+        text: '"Step right up! I won that giant fluffy bear at the ring toss just so you could hug it whenever I\'m away!"',
+        choices: [
+          { label: '🧸 "Name the plushie Mini Fahmi!"', feedback: 'Official mascot! +20💕', love: 20 },
+          { label: '🎡 "Next stop: the Ferris Wheel!"', feedback: 'To the top! +15💕', love: 15 }
+        ]
+      },
+      {
+        season: 3, seasonTitle: 'S3 • BEACH & FUN', num: 14,
+        sceneType: 'carnival', sceneLabel: 'Top of the Ferris Wheel', sceneIcon: '✨',
+        expr: EXPRESSIONS.BLUSH, moodTag: 'Heartflutter 🥰', reactionBadge: '💫 ABOVE THE LIGHTS',
+        text: '"Our cabin paused right at the very top! The whole carnival sparkles below, and my heart is beating fast."',
+        choices: [
+          { label: '💞 "Hold Fahmi\'s hand tightly"', feedback: 'Pure magic! +25💕', love: 25 },
+          { label: '😘 "Quick cheek kiss at the peak!"', feedback: 'Fahmi melted! +25💕', love: 25 }
+        ]
+      },
+      {
+        season: 3, seasonTitle: 'S3 • BEACH & FUN', num: 15,
+        sceneType: 'bonfire', sceneLabel: 'Starry Beach Bonfire', sceneIcon: '🔥',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Peaceful ✨', reactionBadge: '🔥 SEASON 3 FINALE',
+        text: '"Toasted marshmallows by the crackling bonfire and ocean waves. Every adventure is 10x better with you."',
+        choices: [
+          { label: '🎶 "Sing a duet by the fire!"', feedback: 'Season 4 Unlocked! +25💕', love: 25 },
+          { label: '🌟 "Make a wish on a shooting star!"', feedback: 'Season 4 Unlocked! +25💕', love: 25 }
+        ]
+      },
+
+      // SEASON 4: STARLIGHT & FOREVER (Chapters 16 - 20)
+      {
+        season: 4, seasonTitle: 'S4 • FOREVER', num: 16,
+        sceneType: 'sakura', sceneLabel: 'Blossom Petal Walkway', sceneIcon: '🌸',
+        expr: EXPRESSIONS.BLUSH, moodTag: 'Dreamy 🥰', reactionBadge: '🌸 PETAL SHOWER',
+        text: '"Pink petals are floating everywhere! One landed right in your hair—let me gently brush it away."',
+        choices: [
+          { label: '😊 "Smile softly at Fahmi"', feedback: 'Heart skipped! +20💕', love: 20 },
+          { label: '🌸 "Catch falling petals together"', feedback: 'So romantic! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 4, seasonTitle: 'S4 • FOREVER', num: 17,
+        sceneType: 'lanterns', sceneLabel: 'Festival of Sky Lanterns', sceneIcon: '🏮',
+        expr: EXPRESSIONS.HAPPY, moodTag: 'Hopeful ✨', reactionBadge: '🏮 WISHES IN THE SKY',
+        text: '"Write our wish on this glowing lantern, sayang. Together on three—1, 2, 3, let it float into the night!"',
+        choices: [
+          { label: '💫 "Wished for endless happy days together!"', feedback: 'Wish granted! +25💕', love: 25 },
+          { label: '❤️ "Wished to always make each other smile!"', feedback: 'Forever promise! +25💕', love: 25 }
+        ]
+      },
+      {
+        season: 4, seasonTitle: 'S4 • FOREVER', num: 18,
+        sceneType: 'stargaze', sceneLabel: 'Hilltop Observatory', sceneIcon: '🔭',
+        expr: EXPRESSIONS.WINK, moodTag: 'Admiring 😉', reactionBadge: '🌌 CONSTELLATION OF US',
+        text: '"Even with a telescope full of a billion stars, my eyes still keep looking back at you, sayang."',
+        choices: [
+          { label: '🤭 "You\'re cheesy and I love it!"', feedback: 'Only for you! +20💕', love: 20 },
+          { label: '✨ "Point out our favorite constellation"', feedback: 'Starry memories! +20💕', love: 20 }
+        ]
+      },
+      {
+        season: 4, seasonTitle: 'S4 • FOREVER', num: 19,
+        sceneType: 'aurora', sceneLabel: 'Northern Lights Overlook', sceneIcon: '🌌',
+        expr: EXPRESSIONS.RELIEVED, moodTag: 'Awestruck 😄', reactionBadge: '💚 AURORA MAGIC',
+        text: '"Look up—ribbons of green and pink aurora dancing across the sky! I\'m so glad I get to witness this with you."',
+        choices: [
+          { label: '🥰 "Lean my head on your shoulder"', feedback: 'Warmest feeling! +25💕', love: 25 },
+          { label: '📸 "Capture this unforgettable night"', feedback: 'Core memory! +25💕', love: 25 }
+        ]
+      },
+      {
+        season: 4, seasonTitle: 'S4 • FOREVER', num: 20,
+        sceneType: 'aurora', sceneLabel: 'Pocket Fahmi Forever Promise', sceneIcon: '👑',
+        expr: EXPRESSIONS.BLUSH, moodTag: 'In Love 💖', reactionBadge: '👑 ALL 20 CHAPTERS COMPLETE!',
+        text: '"Through every season, cafe date, rainy night, and bike ride—I\'m always yours, sayang. Open Pocket Fahmi anytime you miss me. I love you endlessly!"',
+        choices: [
+          { label: '🔄 Replay from Season 1 Chapter 1', restart: true, love: 30 },
+          { label: '💬 Text Fahmi in Pocket Chat Now!', gotoChat: true, love: 30 }
+        ]
+      }
+    ];
+
+    let currentDateChapterIdx = 0;
+
+    function initDateMode() {
+      buildDateChapterGrid();
+      renderDateChapter(currentDateChapterIdx);
+    }
+
+    function buildDateChapterGrid() {
+      const grid = document.getElementById('dateChapterGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      DATE_CHAPTERS.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'pixel-btn-cream py-1.5 pixel-font text-[7px] text-center';
+        if (idx === currentDateChapterIdx) {
+          btn.style.background = '#ff8fab';
+          btn.style.color = '#ffffff';
+        }
+        btn.textContent = ch.num;
+        btn.onclick = () => {
+          sfx.click();
+          currentDateChapterIdx = idx;
+          document.getElementById('dateChapterDrawer').classList.add('hidden');
+          renderDateChapter(idx);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleDateChapterDrawer() {
+      sfx.click();
+      const drawer = document.getElementById('dateChapterDrawer');
+      buildDateChapterGrid();
+      drawer.classList.toggle('hidden');
+    }
+
+    function jumpToSeason(seasonNum) {
+      sfx.click();
+      const idx = Math.max(0, (seasonNum - 1) * 5);
+      currentDateChapterIdx = idx;
+      document.getElementById('dateChapterDrawer').classList.add('hidden');
+      renderDateChapter(idx);
+    }
+
+    function renderDateChapter(idx) {
+      const ch = DATE_CHAPTERS[idx] || DATE_CHAPTERS[0];
+      currentDateChapterIdx = idx;
+      dateExpression = ch.expr;
+
+      document.getElementById('seasonBadge').textContent = ch.seasonTitle;
+      document.getElementById('chapterBadge').textContent = `CH ${ch.num} / 20`;
+      document.getElementById('dateSceneLabel').textContent = ch.sceneLabel;
+      document.getElementById('dateSceneIcon').textContent = ch.sceneIcon;
+      document.getElementById('dateMoodTag').textContent = ch.moodTag;
+      document.getElementById('dateReactionTag').textContent = ch.reactionBadge;
+      document.getElementById('dateDialogueText').textContent = ch.text;
+      document.getElementById('dateProgressBar').style.width = `${(ch.num / 20) * 100}%`;
+
+      [1, 2, 3, 4].forEach(s => {
+        const tab = document.getElementById('seasonTab' + s);
+        if (!tab) return;
+        if (s === ch.season) {
+          tab.style.background = '#ff8fab';
+          tab.style.color = '#ffffff';
+        } else {
+          tab.style.background = '#fff2f7';
+          tab.style.color = '#3d2331';
+        }
+      });
+
+      renderAllCharacterCanvases();
+
+      const choicesBox = document.getElementById('dateChoicesContainer');
+      choicesBox.innerHTML = '';
+      ch.choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full pixel-btn-cream p-2 text-left retro-text text-lg font-bold flex items-center justify-between min-h-[40px]';
+        btn.innerHTML = `<span>${choice.label}</span><span class="text-sm text-[#d90429] ml-2">+${choice.love}💕</span>`;
+        btn.onclick = () => {
+          sfx.heart();
+          addLove(choice.love);
+          spawnFloatingHearts(3);
+          if (choice.feedback) {
+            document.getElementById('dateChoiceFeedback').textContent = choice.feedback;
+          }
+          if (choice.gotoChat) {
+            startMode('chat');
+          } else if (choice.restart) {
+            renderDateChapter(0);
+          } else {
+            const nextIdx = Math.min(DATE_CHAPTERS.length - 1, currentDateChapterIdx + 1);
+            renderDateChapter(nextIdx);
+          }
+        };
+        choicesBox.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================================
+       8. MODE 2: RED CAFE RACER RIDE
+       ========================================================================== */
+    let bikeAnimId = null;
+    let bikeBestScore = 0;
+
+    const bikeState = {
+      running: false,
+      score: 0,
+      lives: 3,
+      speed: 2.6,
+      playerX: 0.5,
+      targetX: 0.5,
+      roadOffset: 0,
+      obstacles: [],
+      collectibles: [],
+      spawnTimer: 0,
+      collectTimer: 0,
+      expression: EXPRESSIONS.HAPPY,
+      exprLockTimer: 0,
+      invulnTimer: 0
+    };
+
+    function initBikeMode() {
+      bikeState.running = false;
+      bikeState.expression = EXPRESSIONS.HAPPY;
+      document.getElementById('bikeOverlay').classList.remove('hidden');
+      document.getElementById('bikeOverlayTitle').textContent = 'RED CAFE RACER 🏍️';
+      document.getElementById('bikeOverlayDesc').textContent =
+        'Steer our red cafe racer together! Dodge cones, potholes, cats & cars—grab hearts & pudding!';
+      document.getElementById('bikeBest').textContent = bikeBestScore;
+      renderAllCharacterCanvases();
+      setTimeout(() => {
+        resizeBikeCanvas();
+        renderBikeStaticPreview();
+      }, 30);
+    }
+
+    function resizeBikeCanvas() {
+      const wrapper = document.getElementById('bikeCanvasWrapper');
+      const canvas = document.getElementById('bikeGameCanvas');
+      if (!wrapper || !canvas) return;
+      canvas.width = wrapper.clientWidth || 360;
+      canvas.height = wrapper.clientHeight || 420;
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentMode === 'bike') {
+        resizeBikeCanvas();
+        if (!bikeState.running) renderBikeStaticPreview();
+      }
+    });
+
+    function setBikeExpression(expr, title, sub, durationFrames = 55) {
+      bikeState.expression = expr;
+      bikeState.exprLockTimer = durationFrames;
+      document.getElementById('bikeReactionTitle').textContent = title;
+      document.getElementById('bikeReactionSub').textContent = sub;
+
+      const frameEl = document.getElementById('bikePortraitFrame');
+      if (expr === EXPRESSIONS.SHOCKED) {
+        frameEl.classList.add('shake-panic');
+        frameEl.style.borderColor = '#ff4d6d';
+      } else {
+        frameEl.classList.remove('shake-panic');
+        frameEl.style.borderColor = '#ffb703';
+      }
+      drawFahmiPortrait(document.getElementById('bikeFaceCanvas'), getEffectiveExpression(expr), animFrame);
+    }
+
+    function launchBikeGame() {
+      sfx.heart();
+      resizeBikeCanvas();
+      bikeState.running = true;
+      bikeState.score = 0;
+      bikeState.lives = 3;
+      bikeState.speed = 2.6;
+      bikeState.playerX = 0.5;
+      bikeState.targetX = 0.5;
+      bikeState.obstacles = [];
+      bikeState.collectibles = [];
+      bikeState.spawnTimer = 0;
+      bikeState.collectTimer = 30;
+      bikeState.invulnTimer = 0;
+
+      document.getElementById('bikeScore').textContent = '0';
+      document.getElementById('bikeLives').textContent = '❤️❤️❤️';
+      document.getElementById('bikeOverlay').classList.add('hidden');
+      document.getElementById('bikeComicAlert').classList.add('hidden');
+
+      setBikeExpression(EXPRESSIONS.HAPPY, 'CRUISING 😎', '"Hold tight sayang!"', 30);
+      stopBikeLoop();
+      bikeLoop();
+    }
+
+    function stopBikeLoop() {
+      if (bikeAnimId) {
+        cancelAnimationFrame(bikeAnimId);
+        bikeAnimId = null;
+      }
+    }
+
+    const keysDown = { left: false, right: false };
+
+    window.addEventListener('keydown', (e) => {
+      if (currentMode !== 'bike') return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keysDown.left = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keysDown.right = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keysDown.left = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keysDown.right = false;
+    });
+
+    const leftBtn = document.getElementById('steerLeftBtn');
+    const rightBtn = document.getElementById('steerRightBtn');
+
+    ['touchstart', 'mousedown'].forEach(evt => {
+      leftBtn.addEventListener(evt, (e) => { e.preventDefault(); keysDown.left = true; });
+      rightBtn.addEventListener(evt, (e) => { e.preventDefault(); keysDown.right = true; });
+    });
+    ['touchend', 'mouseup', 'mouseleave'].forEach(evt => {
+      leftBtn.addEventListener(evt, () => { keysDown.left = false; });
+      rightBtn.addEventListener(evt, () => { keysDown.right = false; });
+    });
+
+    const bikeCanvasEl = document.getElementById('bikeGameCanvas');
+    let isDraggingBike = false;
+
+    function updateDragTarget(clientX) {
+      const rect = bikeCanvasEl.getBoundingClientRect();
+      const relX = (clientX - rect.left) / rect.width;
+      bikeState.targetX = Math.max(0.18, Math.min(0.82, relX));
+    }
+
+    bikeCanvasEl.addEventListener('touchstart', (e) => {
+      if (!bikeState.running) return;
+      isDraggingBike = true;
+      updateDragTarget(e.touches[0].clientX);
+    }, { passive: true });
+
+    bikeCanvasEl.addEventListener('touchmove', (e) => {
+      if (!bikeState.running || !isDraggingBike) return;
+      updateDragTarget(e.touches[0].clientX);
+    }, { passive: true });
+
+    bikeCanvasEl.addEventListener('touchend', () => { isDraggingBike = false; });
+
+    bikeCanvasEl.addEventListener('mousedown', (e) => {
+      if (!bikeState.running) return;
+      isDraggingBike = true;
+      updateDragTarget(e.clientX);
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!bikeState.running || !isDraggingBike) return;
+      updateDragTarget(e.clientX);
+    });
+    window.addEventListener('mouseup', () => { isDraggingBike = false; });
+
+    function showComicBanner(text, bg = '#ffb703') {
+      const el = document.getElementById('bikeComicAlert');
+      el.textContent = text;
+      el.style.background = bg;
+      el.classList.remove('hidden');
+      clearTimeout(el._hideTimeout);
+      el._hideTimeout = setTimeout(() => el.classList.add('hidden'), 1100);
+    }
+
+    function bikeLoop() {
+      if (!bikeState.running) return;
+
+      const canvas = document.getElementById('bikeGameCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const moveStep = 0.016;
+      if (keysDown.left) bikeState.targetX = Math.max(0.18, bikeState.targetX - moveStep);
+      if (keysDown.right) bikeState.targetX = Math.min(0.82, bikeState.targetX + moveStep);
+      bikeState.playerX += (bikeState.targetX - bikeState.playerX) * 0.22;
+
+      bikeState.speed = Math.min(5.4, 2.6 + bikeState.score * 0.0016);
+      bikeState.roadOffset = (bikeState.roadOffset + bikeState.speed) % 48;
+
+      if (bikeState.invulnTimer > 0) bikeState.invulnTimer--;
+      if (bikeState.exprLockTimer > 0) {
+        bikeState.exprLockTimer--;
+        if (bikeState.exprLockTimer === 0) {
+          setBikeExpression(EXPRESSIONS.HAPPY, 'CRUISING 😎', '"Nice riding, sayang!"', 1);
+        }
+      }
+
+      bikeState.spawnTimer--;
+      if (bikeState.spawnTimer <= 0) {
+        const types = [
+          { kind: 'cone', icon: '🚧', w: 28, h: 26 },
+          { kind: 'cat', icon: '🐈', w: 30, h: 26 },
+          { kind: 'pothole', icon: '🕳️', w: 32, h: 22 },
+          { kind: 'car', icon: '🚙', w: 40, h: 48 }
+        ];
+        const chosen = types[Math.floor(Math.random() * types.length)];
+        const laneX = 0.21 + Math.random() * 0.58;
+        bikeState.obstacles.push({
+          ...chosen,
+          x: laneX,
+          y: -45,
+          nearMissed: false,
+          warned: false
+        });
+        bikeState.spawnTimer = Math.max(48, Math.floor(85 - bikeState.score * 0.02));
+      }
+
+      bikeState.collectTimer--;
+      if (bikeState.collectTimer <= 0) {
+        const isPudding = Math.random() > 0.65;
+        bikeState.collectibles.push({
+          x: 0.21 + Math.random() * 0.58,
+          y: -30,
+          icon: isPudding ? '🍮' : '💖',
+          points: isPudding ? 30 : 15
+        });
+        bikeState.collectTimer = 60;
+      }
+
+      drawBikeEnvironment(ctx, W, H, bikeState.roadOffset);
+
+      const bikePixelX = bikeState.playerX * W;
+      const bikePixelY = H - 78;
+
+      for (let i = bikeState.collectibles.length - 1; i >= 0; i--) {
+        const c = bikeState.collectibles[i];
+        c.y += bikeState.speed * 0.92;
+        const cx = c.x * W;
+
+        ctx.font = '24px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(c.icon, cx, c.y);
+
+        if (Math.abs(cx - bikePixelX) < 34 && Math.abs(c.y - bikePixelY) < 36) {
+          sfx.heart();
+          bikeState.score += c.points;
+          addLove(2);
+          document.getElementById('bikeScore').textContent = bikeState.score;
+          setBikeExpression(EXPRESSIONS.BLUSH, 'YAY! +' + c.points + ' 💕', '"Sweet catch sayang!"', 45);
+          bikeState.collectibles.splice(i, 1);
+          continue;
+        }
+        if (c.y > H + 40) bikeState.collectibles.splice(i, 1);
+      }
+
+      let dangerNearby = false;
+
+      for (let i = bikeState.obstacles.length - 1; i >= 0; i--) {
+        const obs = bikeState.obstacles[i];
+        obs.y += (obs.kind === 'car') ? bikeState.speed * 0.72 : bikeState.speed;
+        const ox = obs.x * W;
+
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
+        ctx.beginPath();
+        ctx.ellipse(ox, obs.y + 10, obs.w * 0.45, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = obs.kind === 'car' ? '32px serif' : '25px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(obs.icon, ox, obs.y);
+
+        const dx = Math.abs(ox - bikePixelX);
+        const dy = Math.abs(obs.y - bikePixelY);
+
+        if (bikeState.invulnTimer === 0 && dx < (obs.w * 0.44 + 13) && dy < (obs.h * 0.44 + 20)) {
+          sfx.crash();
+          bikeState.lives--;
+          bikeState.invulnTimer = 65;
+          document.getElementById('bikeLives').textContent = '❤️'.repeat(Math.max(0, bikeState.lives));
+          setBikeExpression(EXPRESSIONS.SHOCKED, 'OUCH!! 😵', '"Whoa! Watch out!"', 65);
+          showComicBanner('💥 BONK! CAREFUL SAYANG!', '#ff4d6d');
+          bikeState.obstacles.splice(i, 1);
+
+          if (bikeState.lives <= 0) {
+            endBikeGame();
+            return;
+          }
+          continue;
+        }
+
+        if (obs.y < bikePixelY && (bikePixelY - obs.y) < 120 && dx < 60) {
+          dangerNearby = true;
+          if (!obs.warned) {
+            obs.warned = true;
+            sfx.panic();
+            setBikeExpression(EXPRESSIONS.SHOCKED, 'DANGER CLOSE!! 😱', '"WHOA! SWERVE SAYANG!"', 45);
+            showComicBanner('⚠️ TOO CLOSE!! SWERVE!', '#ffb703');
+          }
+        }
+
+        if (!obs.nearMissed && obs.y > bikePixelY + 24 && dx < 62) {
+          obs.nearMissed = true;
+          sfx.nearMiss();
+          bikeState.score += 50;
+          addLove(5);
+          document.getElementById('bikeScore').textContent = bikeState.score;
+          setBikeExpression(EXPRESSIONS.RELIEVED, 'NEAR MISS! +50 😅', '"Phew! Amazing reflexes!"', 55);
+          showComicBanner('✨ NEAR MISS! +50 💕', '#80ed99');
+        }
+
+        if (obs.y > H + 60) bikeState.obstacles.splice(i, 1);
+      }
+
+      const tilt = (bikeState.targetX - bikeState.playerX) * 2.2;
+      const blinkHide = (bikeState.invulnTimer > 0 && Math.floor(bikeState.invulnTimer / 5) % 2 === 0);
+      if (!blinkHide) {
+        drawRedCafeRacerDuo(ctx, bikePixelX, bikePixelY, tilt, dangerNearby);
+      }
+
+      if (Math.random() < 0.2) {
+        bikeState.score += 1;
+        document.getElementById('bikeScore').textContent = bikeState.score;
+      }
+
+      bikeAnimId = requestAnimationFrame(bikeLoop);
+    }
+
+    function drawBikeEnvironment(ctx, W, H, offset) {
+      ctx.fillStyle = '#95d5b2';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = '#74c69d';
+      for (let y = offset - 48; y < H; y += 48) {
+        ctx.fillRect(8, y, 10, 10);
+        ctx.fillRect(W - 18, y + 24, 10, 10);
+      }
+
+      const roadLeft = W * 0.11;
+      const roadWidth = W * 0.78;
+      ctx.fillStyle = '#3d3a4b';
+      ctx.fillRect(roadLeft, 0, roadWidth, H);
+
+      for (let y = offset - 48; y < H; y += 24) {
+        const isRed = Math.floor((y - offset) / 24) % 2 === 0;
+        ctx.fillStyle = isRed ? '#ef476f' : '#ffffff';
+        ctx.fillRect(roadLeft - 5, y, 5, 24);
+        ctx.fillRect(roadLeft + roadWidth, y, 5, 24);
+      }
+
+      ctx.fillStyle = '#ffd166';
+      for (let y = offset - 48; y < H; y += 48) {
+        ctx.fillRect(W * 0.37 - 2, y, 4, 24);
+        ctx.fillRect(W * 0.63 - 2, y, 4, 24);
+      }
+    }
+
+    function drawRedCafeRacerDuo(ctx, x, y, tilt, dangerNearby) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt * 0.35);
+
+      const p = 3;
+      const r = (rx, ry, rw, rh, col) => {
+        ctx.fillStyle = col;
+        ctx.fillRect(rx * p, ry * p, rw * p, rh * p);
+      };
+
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.beginPath();
+      ctx.ellipse(0, 12 * p, 9 * p, 4 * p, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      r(-2, 4, 4, 9, '#1b1b22');
+      r(-1, 5, 2, 7, '#343a40');
+      r(-4, 4, 1, 7, '#adb5bd');
+      r(3, 4, 1, 7, '#adb5bd');
+
+      r(-4, -6, 8, 9, '#d90429');
+      r(-3, -5, 6, 6, '#ef233c');
+      r(-2, -10, 4, 4, '#d90429');
+      r(-1, -11, 2, 1, '#fff3b0');
+
+      r(-7, -7, 14, 2, '#ced4da');
+      r(-8, -7, 2, 2, '#212529');
+      r(6, -7, 2, 2, '#212529');
+
+      r(-3, 0, 6, 5, '#7f4f24');
+
+      r(-4, -5, 8, 5, '#1f2029');
+      r(-4, -4, 8, 1, '#ffffff');
+      r(-3, -9, 6, 5, '#ef233c');
+      r(-2, -8, 4, 1, '#ffffff');
+
+      r(-3, -1, 6, 5, '#ff8fab');
+      r(-3, -4, 6, 4, '#ffb3c6');
+      r(-2, -1, 4, 3, '#3d2331');
+      const flutter = Math.sin(Date.now() / 80) * 1.5;
+      r(3 + flutter * 0.3, -1, 3, 4, '#fff0f5');
+
+      if (dangerNearby) {
+        r(-1, -16, 2, 4, '#ffb703');
+        r(-1, -11, 2, 1, '#ffb703');
+      }
+
+      ctx.restore();
+    }
+
+    function renderBikeStaticPreview() {
+      const canvas = document.getElementById('bikeGameCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      drawBikeEnvironment(ctx, canvas.width, canvas.height, 0);
+      drawRedCafeRacerDuo(ctx, canvas.width * 0.5, canvas.height - 85, 0, false);
+    }
+
+    function endBikeGame() {
+      bikeState.running = false;
+      stopBikeLoop();
+      if (bikeState.score > bikeBestScore) {
+        bikeBestScore = bikeState.score;
+        document.getElementById('bikeBest').textContent = bikeBestScore;
+      }
+      setBikeExpression(EXPRESSIONS.POUTY, 'ALL GOOD? 🥺', '"Glad you\'re safe sayang!"', 999);
+      document.getElementById('bikeOverlayTitle').textContent = `RIDE FINISHED! (${bikeState.score} PTS)`;
+      document.getElementById('bikeOverlayDesc').textContent =
+        `"Good thing you're okay sayang! Want to hop back on the red cafe racer for another round?"`;
+      document.getElementById('bikeOverlay').classList.remove('hidden');
+    }
+
+    /* ==========================================================================
+       9. MODE 5: CARAMEL PUDDING KITCHEN (6 STEPS, NO SKIP BUTTON)
+       ========================================================================== */
+    let puddingStep = 1;
+    let puddingEggsCount = 0;
+    let puddingWhiskProgress = 0;
+    let puddingDecorLayer = document.createElement('canvas');
+    puddingDecorLayer.width = 900;
+    puddingDecorLayer.height = 600;
+    let isDecoratingPudding = false;
+
+    function initPuddingMode() {
+      renderPuddingStage();
+      bindPuddingCanvasEvents();
+    }
+
+    function resetPuddingBowl() {
+      sfx.click();
+      puddingStep = 1;
+      puddingEggsCount = 0;
+      puddingWhiskProgress = 0;
+      puddingDecorLayer.getContext('2d').clearRect(0, 0, 900, 600);
+      puddingExpression = EXPRESSIONS.HAPPY;
+      renderPuddingStage();
+    }
+
+    function updatePuddingPills() {
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById('pudPill' + i);
+        if (!el) continue;
+        if (i < puddingStep) {
+          el.style.background = '#80ed99';
+          el.style.color = '#3d2331';
+        } else if (i === puddingStep) {
+          el.style.background = '#ffb703';
+          el.style.color = '#3d2331';
+        } else {
+          el.style.background = '#ffffff';
+          el.style.color = '#7a3b52';
+        }
+      }
+    }
+
+    function renderPuddingStage() {
+      updatePuddingPills();
+      const statusEl = document.getElementById('puddingStatusLabel');
+      const moodEl = document.getElementById('puddingFahmiMood');
+      const ctrlBox = document.getElementById('puddingControls');
+
+      if (puddingStep === 1) {
+        moodEl.textContent = 'Chef Fahmi! 🍮';
+        statusEl.textContent = 'Step 1: Melt sugar into golden caramel!';
+        ctrlBox.innerHTML = `
+          <button onclick="advancePuddingStep(2, 'Golden caramel melted! ✨')" class="w-full pixel-btn py-2 pixel-font text-[7.5px]" style="background:#e07a5f;">
+            🔥 CARAMELIZE SUGAR
+          </button>`;
+      } else if (puddingStep === 2) {
+        moodEl.textContent = 'Cracking Eggs 🥚';
+        statusEl.textContent = `Step 2: Crack 2 fresh eggs (${puddingEggsCount}/2)!`;
+        ctrlBox.innerHTML = `
+          <button onclick="crackPuddingEgg()" class="w-full pixel-btn py-2 pixel-font text-[7.5px]" style="background:#f4a261;">
+            🥚 CRACK EGG (${puddingEggsCount}/2)
+          </button>`;
+      } else if (puddingStep === 3) {
+        moodEl.textContent = 'Silky Cream 🥛';
+        statusEl.textContent = 'Step 3: Pour warm milk & vanilla bean!';
+        ctrlBox.innerHTML = `
+          <button onclick="advancePuddingStep(4, 'Vanilla milk poured! 🥛')" class="w-full pixel-btn py-2 pixel-font text-[7.5px]" style="background:#3a86ff;">
+            🥛 POUR MILK &amp; VANILLA
+          </button>`;
+      } else if (puddingStep === 4) {
+        moodEl.textContent = 'Whisking Fast! 🥄';
+        statusEl.textContent = `Step 4: Whisk custard smooth (${puddingWhiskProgress}%)!`;
+        ctrlBox.innerHTML = `
+          <button onclick="whiskPuddingCustard()" class="w-full pixel-btn py-2 pixel-font text-[7.5px]" style="background:#2a9d8f;">
+            🥄 WHISK CUSTARD (${puddingWhiskProgress}%)
+          </button>`;
+      } else if (puddingStep === 5) {
+        moodEl.textContent = 'Baking Time! ⏲️';
+        statusEl.textContent = 'Step 5: Steam bake until jiggly & golden!';
+        ctrlBox.innerHTML = `
+          <button onclick="advancePuddingStep(6, 'Jiggly caramel pudding ready! 🎉')" class="w-full pixel-btn py-2 pixel-font text-[7.5px]" style="background:#ff8fab;">
+            ⏲️ STEAM BAKE PUDDING
+          </button>`;
+      } else {
+        moodEl.textContent = 'Decorate & Serve! 💕';
+        statusEl.textContent = 'Step 6: Draw whipped cream on pudding & serve!';
+        ctrlBox.innerHTML = `
+          <div class="grid grid-cols-2 gap-1.5">
+            <button onclick="addPuddingCherry()" class="pixel-btn-cream py-2 pixel-font text-[7px]">🍒 ADD CHERRY</button>
+            <button onclick="serveFinalPudding()" class="pixel-btn py-2 pixel-font text-[7px]">🍽️ SERVE TO FAHMI</button>
+          </div>`;
+      }
+
+      drawPuddingBowlCanvas();
+      renderAllCharacterCanvases();
+    }
+
+    function advancePuddingStep(nextStep, msg) {
+      sfx.heart();
+      puddingStep = nextStep;
+      puddingExpression = EXPRESSIONS.HAPPY;
+      document.getElementById('puddingStatusLabel').textContent = msg;
+      renderPuddingStage();
+    }
+
+    function crackPuddingEgg() {
+      sfx.click();
+      puddingEggsCount++;
+      if (puddingEggsCount >= 2) {
+        advancePuddingStep(3, '2 yolks added! 🥚✨');
+      } else {
+        renderPuddingStage();
+      }
+    }
+
+    function whiskPuddingCustard() {
+      sfx.click();
+      puddingWhiskProgress = Math.min(100, puddingWhiskProgress + 25);
+      if (puddingWhiskProgress >= 100) {
+        advancePuddingStep(5, 'Custard silky smooth! ✨');
+      } else {
+        renderPuddingStage();
+      }
+    }
+
+    function addPuddingCherry() {
+      sfx.heart();
+      const dctx = puddingDecorLayer.getContext('2d');
+      dctx.font = '56px serif';
+      dctx.textAlign = 'center';
+      dctx.fillText('🍒', 450 + (Math.random() * 140 - 70), 255 + (Math.random() * 50 - 25));
+      drawPuddingBowlCanvas();
+    }
+
+    function serveFinalPudding() {
+      sfx.heart();
+      addLove(20);
+      spawnFloatingHearts(5);
+      puddingExpression = EXPRESSIONS.BLUSH;
+      feedFahmiItem('pudding', 20, 2, 'Homemade Caramel Pudding');
+      document.getElementById('puddingFahmiMood').textContent = 'SO YUMMY!! 🥰';
+      document.getElementById('puddingStatusLabel').textContent = '"10/10 Michelin star pudding sayang! 💕"';
+      renderAllCharacterCanvases();
+    }
+
+    function drawPuddingBowlCanvas() {
+      const canvas = document.getElementById('puddingBowlCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Kitchen countertop
+      ctx.fillStyle = '#ffe5ec';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#d4a373';
+      ctx.fillRect(0, H * 0.68, W, H * 0.32);
+      ctx.fillStyle = '#3d2331';
+      ctx.fillRect(0, H * 0.68, W, 6);
+
+      if (puddingStep < 6) {
+        // Mixing Bowl
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#3d2331';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.arc(W / 2, H * 0.52, 185, 0, Math.PI, false);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Bowl Contents by Step
+        ctx.fillStyle =
+          puddingStep === 1 ? '#c97b2c' :
+          puddingStep === 2 ? '#ffb703' :
+          puddingStep === 3 ? '#fff3b0' : '#ffe082';
+        ctx.beginPath();
+        ctx.ellipse(W / 2, H * 0.52, 175, 42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (puddingStep === 2 && puddingEggsCount > 0) {
+          ctx.fillStyle = '#ff9e00';
+          ctx.beginPath();
+          ctx.arc(W / 2 - 35, H * 0.52, 24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Plated Golden Caramel Pudding!
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#3d2331';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.ellipse(W / 2, H * 0.66, 250, 58, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pudding Body
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 145, H * 0.63);
+        ctx.lineTo(W / 2 - 105, H * 0.36);
+        ctx.lineTo(W / 2 + 105, H * 0.36);
+        ctx.lineTo(W / 2 + 145, H * 0.63);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Glossy Dark Caramel Top & Drips
+        ctx.fillStyle = '#9c4a1a';
+        ctx.beginPath();
+        ctx.ellipse(W / 2, H * 0.36, 106, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.drawImage(puddingDecorLayer, 0, 0);
+      }
+    }
+
+    function bindPuddingCanvasEvents() {
+      const canvas = document.getElementById('puddingBowlCanvas');
+      if (!canvas || canvas._bound) return;
+      canvas._bound = true;
+
+      const drawCreamAt = (clientX, clientY) => {
+        if (puddingStep !== 6) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        const dctx = puddingDecorLayer.getContext('2d');
+        dctx.fillStyle = '#ffffff';
+        dctx.beginPath();
+        dctx.arc(x, y, 16, 0, Math.PI * 2);
+        dctx.fill();
+        drawPuddingBowlCanvas();
+      };
+
+      canvas.addEventListener('mousedown', (e) => { isDecoratingPudding = true; drawCreamAt(e.clientX, e.clientY); });
+      canvas.addEventListener('mousemove', (e) => { if (isDecoratingPudding) drawCreamAt(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { isDecoratingPudding = false; });
+
+      canvas.addEventListener('touchstart', (e) => {
+        isDecoratingPudding = true;
+        drawCreamAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (isDecoratingPudding) drawCreamAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { isDecoratingPudding = false; });
+    }
+
+    /* ==========================================================================
+       10. MODE 6: PIXEL CAKE MAKER GAME
+       ========================================================================== */
+    let cakeScore = 0;
+    let cakeFlavor = 'vanilla';
+    let cakeBaked = false;
+    let cakeFrostColor = '#ff8fab';
+    let cakeFrosted = false;
+    let cakeTopColor = '#ffffff';
+    let cakeToppingsList = [];
+    let cakeIcingLayer = document.createElement('canvas');
+    cakeIcingLayer.width = 900;
+    cakeIcingLayer.height = 630;
+    let isPipingCake = false;
+
+    function initCakeMode() {
+      updateCakeStepPills();
+      drawCakeBakeryCanvas();
+      bindCakeCanvasEvents();
+    }
+
+    function updateCakeStepPills() {
+      const active = !cakeBaked ? 1 : (!cakeFrosted ? 2 : 3);
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('cakePill' + i);
+        if (!el) continue;
+        if (i < active) {
+          el.style.background = '#80ed99';
+          el.style.color = '#3d2331';
+        } else if (i === active) {
+          el.style.background = '#ffb703';
+          el.style.color = '#3d2331';
+        } else {
+          el.style.background = '#ffffff';
+          el.style.color = '#7a3b52';
+        }
+      }
+    }
+
+    function cakeActionMixBake(flavor) {
+      sfx.heart();
+      cakeFlavor = flavor;
+      cakeBaked = true;
+      cakeScore += 20;
+      document.getElementById('hugsScore').textContent = cakeScore;
+      document.getElementById('cakeStepSub').textContent = `Baked fluffy ${flavor} sponge! Now frost it!`;
+      hugsExpression = EXPRESSIONS.HAPPY;
+      updateCakeStepPills();
+      drawCakeBakeryCanvas();
+      renderAllCharacterCanvases();
+    }
+
+    function setCakeFrostColor(col) {
+      sfx.click();
+      if (!cakeBaked) cakeBaked = true;
+      cakeFrostColor = col;
+      cakeFrosted = true;
+      cakeScore += 15;
+      document.getElementById('hugsScore').textContent = cakeScore;
+      document.getElementById('cakeStepSub').textContent = 'Smooth frosting applied! Add berries or pipe icing!';
+      updateCakeStepPills();
+      drawCakeBakeryCanvas();
+    }
+
+    function setCakeTopColor(col) {
+      sfx.click();
+      cakeTopColor = col;
+      document.getElementById('cakeStepSub').textContent = 'Drag on the cake to pipe decorative icing!';
+    }
+
+    function addCakeTopping(emoji) {
+      sfx.heart();
+      if (!cakeBaked) cakeBaked = true;
+      cakeToppingsList.push({
+        icon: emoji,
+        x: 330 + Math.random() * 240,
+        y: 255 + Math.random() * 85
+      });
+      cakeScore += 10;
+      document.getElementById('hugsScore').textContent = cakeScore;
+      document.getElementById('cakeStepSub').textContent = `Added ${emoji}! Looking bakery-level cute!`;
+      drawCakeBakeryCanvas();
+    }
+
+    function serveCakeToFahmi() {
+      sfx.heart();
+      cakeScore += 50;
+      addLove(20);
+      spawnFloatingHearts(5);
+      document.getElementById('hugsScore').textContent = cakeScore;
+      document.getElementById('hugsMoodLabel').textContent = 'DELICIOUS!! 🥰';
+      document.getElementById('cakeStepSub').textContent = '"Best cake ever sayang! Baked another fresh pan for you!"';
+      hugsExpression = EXPRESSIONS.BLUSH;
+      feedFahmiItem('cake', 25, 3, 'Custom Sayang Cake');
+
+      const pill4 = document.getElementById('cakePill4');
+      if (pill4) pill4.style.background = '#80ed99';
+
+      setTimeout(() => {
+        cakeBaked = false;
+        cakeFrosted = false;
+        cakeToppingsList = [];
+        cakeIcingLayer.getContext('2d').clearRect(0, 0, 900, 630);
+        updateCakeStepPills();
+        drawCakeBakeryCanvas();
+      }, 1400);
+      renderAllCharacterCanvases();
+    }
+
+    function drawCakeBakeryCanvas() {
+      const canvas = document.getElementById('hugsCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Pastel Bakery Backdrop
+      ctx.fillStyle = '#fff0f5';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#ffc2d1';
+      ctx.fillRect(0, H * 0.72, W, H * 0.28);
+      ctx.fillStyle = '#3d2331';
+      ctx.fillRect(0, H * 0.72, W, 6);
+
+      // Cake Stand
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#3d2331';
+      ctx.lineWidth = 7;
+      ctx.fillRect(W / 2 - 45, H * 0.62, 90, 65);
+      ctx.strokeRect(W / 2 - 45, H * 0.62, 90, 65);
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H * 0.62, 235, 36, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      if (!cakeBaked) {
+        ctx.fillStyle = '#7a3b52';
+        ctx.font = 'bold 28px "VT323", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('Tap VANILLA, BERRY, or CHOCO BAKE below to start!', W / 2, H * 0.44);
+        return;
+      }
+
+      const spongeCol =
+        cakeFlavor === 'strawberry' ? '#ff758f' :
+        cakeFlavor === 'choco' ? '#6f4e37' : '#f4d58d';
+
+      // Bottom Tier
+      ctx.fillStyle = spongeCol;
+      ctx.fillRect(W / 2 - 165, H * 0.44, 330, 110);
+      ctx.strokeRect(W / 2 - 165, H * 0.44, 330, 110);
+
+      // Top Tier
+      ctx.fillRect(W / 2 - 115, H * 0.29, 230, 95);
+      ctx.strokeRect(W / 2 - 115, H * 0.29, 230, 95);
+
+      if (cakeFrosted) {
+        ctx.fillStyle = cakeFrostColor;
+        ctx.fillRect(W / 2 - 165, H * 0.44, 330, 34);
+        ctx.strokeRect(W / 2 - 165, H * 0.44, 330, 34);
+        ctx.fillRect(W / 2 - 115, H * 0.29, 230, 32);
+        ctx.strokeRect(W / 2 - 115, H * 0.29, 230, 32);
+      }
+
+      ctx.drawImage(cakeIcingLayer, 0, 0);
+
+      // Placed Toppings
+      ctx.font = '44px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      cakeToppingsList.forEach(t => {
+        ctx.fillText(t.icon, t.x, t.y);
+      });
+    }
+
+    function bindCakeCanvasEvents() {
+      const canvas = document.getElementById('hugsCanvas');
+      if (!canvas || canvas._bound) return;
+      canvas._bound = true;
+
+      const pipeAt = (clientX, clientY) => {
+        if (!cakeBaked) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        const ictx = cakeIcingLayer.getContext('2d');
+        ictx.fillStyle = cakeTopColor;
+        ictx.beginPath();
+        ictx.arc(x, y, 12, 0, Math.PI * 2);
+        ictx.fill();
+        drawCakeBakeryCanvas();
+      };
+
+      canvas.addEventListener('mousedown', (e) => { isPipingCake = true; pipeAt(e.clientX, e.clientY); });
+      canvas.addEventListener('mousemove', (e) => { if (isPipingCake) pipeAt(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', () => { isPipingCake = false; });
+
+      canvas.addEventListener('touchstart', (e) => {
+        isPipingCake = true;
+        pipeAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        if (isPipingCake) pipeAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { isPipingCake = false; });
+    }
+
+    /* ==========================================================================
+       11. MODE 7: KARAOKE RHYTHM DUET
+       ========================================================================== */
+    let karaokeAnimId = null;
+    let karaokeNotes = [];
+    let karaokeSpawnTimer = 0;
+    let karaokeScore = 0;
+    let karaokeCombo = 0;
+
+    function initKaraokeMode() {
+      const wrapper = document.getElementById('karaokeArenaWrapper');
+      const canvas = document.getElementById('karaokeCanvas');
+      if (wrapper && canvas) {
+        canvas.width = wrapper.clientWidth || 360;
+        canvas.height = wrapper.clientHeight || 360;
+      }
+      karaokeNotes = [];
+      karaokeSpawnTimer = 10;
+      stopKaraokeLoop();
+      karaokeLoop();
+    }
+
+    function stopKaraokeLoop() {
+      if (karaokeAnimId) {
+        cancelAnimationFrame(karaokeAnimId);
+        karaokeAnimId = null;
+      }
+    }
+
+    function hitKaraokeLane(laneIdx) {
+      const canvas = document.getElementById('karaokeCanvas');
+      if (!canvas) return;
+      const targetY = canvas.height - 46;
+      const freqs = [523.25, 659.25, 783.99];
+
+      let hitIndex = -1;
+      for (let i = 0; i < karaokeNotes.length; i++) {
+        const n = karaokeNotes[i];
+        if (n.lane === laneIdx && Math.abs(n.y - targetY) < 42) {
+          hitIndex = i;
+          break;
+        }
+      }
+
+      if (hitIndex !== -1) {
+        karaokeNotes.splice(hitIndex, 1);
+        karaokeCombo++;
+        karaokeScore += 10 + karaokeCombo * 2;
+        addLove(2);
+        playTone(freqs[laneIdx], 0.14, 'triangle', 0.08);
+        karaokeExpression = karaokeCombo >= 5 ? EXPRESSIONS.BLUSH : EXPRESSIONS.RELIEVED;
+        document.getElementById('karaokeStatusText').textContent =
+          karaokeCombo >= 5 ? 'HARMONY DUET!! 🔥' : 'PERFECT NOTE! ✨';
+      } else {
+        karaokeCombo = 0;
+        playTone(220, 0.08, 'sawtooth', 0.04);
+        karaokeExpression = EXPRESSIONS.WINK;
+        document.getElementById('karaokeStatusText').textContent = 'KEEP SINGING SAYANG! 🎶';
+      }
+
+      document.getElementById('karaokeScore').textContent = karaokeScore;
+      document.getElementById('karaokeCombo').textContent = karaokeCombo;
+      renderAllCharacterCanvases();
+    }
+
+    function karaokeLoop() {
+      if (currentMode !== 'karaoke') return;
+      const canvas = document.getElementById('karaokeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.fillStyle = '#2b1924';
+      ctx.fillRect(0, 0, W, H);
+
+      const laneW = W / 3;
+      const colors = ['#ff4d6d', '#ffb703', '#3a86ff'];
+      const icons = ['💕', '⭐', '🎵'];
+
+      for (let l = 0; l < 3; l++) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(l * laneW, 0, laneW, H);
+      }
+
+      // Gold Hit Bar
+      const targetY = H - 46;
+      ctx.fillStyle = 'rgba(255, 183, 3, 0.25)';
+      ctx.fillRect(0, targetY - 18, W, 36);
+      ctx.strokeStyle = '#ffb703';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(2, targetY - 18, W - 4, 36);
+
+      karaokeSpawnTimer--;
+      if (karaokeSpawnTimer <= 0) {
+        const lane = Math.floor(Math.random() * 3);
+        karaokeNotes.push({ lane, y: -20 });
+        karaokeSpawnTimer = 52;
+      }
+
+      for (let i = karaokeNotes.length - 1; i >= 0; i--) {
+        const n = karaokeNotes[i];
+        n.y += 1.45;
+        const cx = n.lane * laneW + laneW / 2;
+
+        ctx.fillStyle = colors[n.lane];
+        ctx.beginPath();
+        ctx.arc(cx, n.y, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '20px serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(icons[n.lane], cx, n.y);
+
+        if (n.y > H + 25) {
+          karaokeNotes.splice(i, 1);
+          karaokeCombo = 0;
+          document.getElementById('karaokeCombo').textContent = '0';
+        }
+      }
+
+      karaokeAnimId = requestAnimationFrame(karaokeLoop);
+    }
+
+    /* ==========================================================================
+       12. MODE 8: 12-TOPIC FINGER PAINT ART DUEL
+       ========================================================================== */
+    const PAINT_TOPICS = [
+      'APPLE TREE', 'SWEET FRUIT', 'CARAMEL PUDDING', 'STRAWBERRY CAKE',
+      'STORY BOOK', 'HEART & CAT', 'RED CAFE RACER', 'SUNFLOWER',
+      'BOBA CUP', 'ICE CREAM', 'COZY HOUSE', 'STARRY NIGHT'
+    ];
+    let currentPaintTopic = 'APPLE TREE';
+    let currentPaintColor = '#3d2331';
+    let paintTimeLeft = 30;
+    let paintTimerInterval = null;
+    let isDrawingArt = false;
+    let lastArtX = 0;
+    let lastArtY = 0;
+
+    function initPaintMode() {
+      bindPaintCanvasEvents();
+      selectPaintTopic(currentPaintTopic);
+    }
+
+    function updatePaintDurationLabel(val) {
+      paintTimeLeft = parseInt(val, 10) || 30;
+      document.getElementById('paintTimerLabel').textContent = `Time: ${paintTimeLeft}s • Draw together!`;
+    }
+
+    function startPaintBattle() {
+      sfx.click();
+      const randomTopic = PAINT_TOPICS[Math.floor(Math.random() * PAINT_TOPICS.length)];
+      selectPaintTopic(randomTopic);
+    }
+
+    function selectPaintTopic(topic) {
+      sfx.click();
+      currentPaintTopic = topic;
+      document.getElementById('paintPromptLabel').textContent = `TOPIC: ${topic} 🎨`;
+      clearPaintCanvas();
+      drawFahmiMasterpiece(topic);
+      startPaintTimer();
+    }
+
+    function stopPaintTimer() {
+      if (paintTimerInterval) {
+        clearInterval(paintTimerInterval);
+        paintTimerInterval = null;
+      }
+    }
+
+    function startPaintTimer() {
+      stopPaintTimer();
+      const slider = document.getElementById('paintDurationSlider');
+      paintTimeLeft = slider ? parseInt(slider.value, 10) : 30;
+      document.getElementById('paintTimerLabel').textContent = `Time: ${paintTimeLeft}s • Draw together!`;
+
+      paintTimerInterval = setInterval(() => {
+        if (currentMode !== 'paint') {
+          stopPaintTimer();
+          return;
+        }
+        paintTimeLeft--;
+        if (paintTimeLeft <= 0) {
+          stopPaintTimer();
+          gradePaintBattle();
+        } else {
+          document.getElementById('paintTimerLabel').textContent = `Time: ${paintTimeLeft}s • Keep drawing!`;
+        }
+      }, 1000);
+    }
+
+    function setPaintColor(col) {
+      sfx.click();
+      currentPaintColor = col;
+    }
+
+    function clearPaintCanvas() {
+      const c = document.getElementById('paintCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+    }
+
+    function gradePaintBattle() {
+      stopPaintTimer();
+      sfx.heart();
+      addLove(15);
+      spawnFloatingHearts(4);
+      paintExpression = EXPRESSIONS.BLUSH;
+      document.getElementById('paintTimerLabel').textContent = '100/100!! Sayang\'s art wins every time! 🏆💕';
+      renderAllCharacterCanvases();
+    }
+
+    function drawFahmiMasterpiece(topic) {
+      const c = document.getElementById('fahmiPaintCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = c.width;
+      const H = c.height;
+
+      ctx.fillStyle = '#fffdf9';
+      ctx.fillRect(0, 0, W, H);
+      ctx.lineWidth = 8;
+      ctx.strokeStyle = '#3d2331';
+
+      if (topic === 'APPLE TREE') {
+        ctx.fillStyle = '#7f4f24';
+        ctx.fillRect(195, 220, 60, 170);
+        ctx.fillStyle = '#2a9d8f';
+        ctx.beginPath(); ctx.arc(225, 175, 110, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#e63946';
+        [[180, 150], [260, 145], [215, 205], [270, 195]].forEach(([ax, ay]) => {
+          ctx.beginPath(); ctx.arc(ax, ay, 18, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (topic === 'SWEET FRUIT') {
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath(); ctx.arc(225, 255, 95, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#2a9d8f';
+        ctx.fillRect(180, 135, 90, 28);
+        ctx.fillStyle = '#fff3b0';
+        [[195, 235], [250, 240], [220, 285], [190, 290]].forEach(([sx, sy]) => {
+          ctx.fillRect(sx, sy, 10, 14);
+        });
+      } else if (topic === 'CARAMEL PUDDING') {
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.moveTo(115, 330); ctx.lineTo(155, 185); ctx.lineTo(295, 185); ctx.lineTo(335, 330);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#9c4a1a';
+        ctx.fillRect(150, 175, 150, 34);
+        ctx.fillStyle = '#e63946';
+        ctx.beginPath(); ctx.arc(225, 155, 22, 0, Math.PI * 2); ctx.fill();
+      } else if (topic === 'STRAWBERRY CAKE') {
+        ctx.fillStyle = '#ff8fab';
+        ctx.fillRect(115, 230, 220, 120); ctx.strokeRect(115, 230, 220, 120);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(115, 230, 220, 32);
+        ctx.fillStyle = '#ffb703';
+        ctx.fillRect(218, 165, 14, 65);
+        ctx.fillStyle = '#ff4d6d';
+        ctx.beginPath(); ctx.arc(225, 150, 14, 0, Math.PI * 2); ctx.fill();
+      } else if (topic === 'STORY BOOK') {
+        ctx.fillStyle = '#a2d2ff';
+        ctx.fillRect(95, 140, 130, 200); ctx.strokeRect(95, 140, 130, 200);
+        ctx.fillStyle = '#ffc8dd';
+        ctx.fillRect(225, 140, 130, 200); ctx.strokeRect(225, 140, 130, 200);
+        ctx.fillStyle = '#ff4d6d';
+        ctx.font = '64px serif'; ctx.textAlign = 'center';
+        ctx.fillText('❤️', 225, 255);
+      } else if (topic === 'HEART & CAT') {
+        ctx.fillStyle = '#ffb703';
+        ctx.beginPath(); ctx.arc(225, 255, 85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(155, 195); ctx.lineTo(175, 130); ctx.lineTo(205, 180); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(295, 195); ctx.lineTo(275, 130); ctx.lineTo(245, 180); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#3d2331';
+        ctx.fillRect(190, 240, 14, 18); ctx.fillRect(246, 240, 14, 18);
+      } else if (topic === 'RED CAFE RACER') {
+        ctx.fillStyle = '#212529';
+        ctx.beginPath(); ctx.arc(135, 310, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(315, 310, 48, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d90429';
+        ctx.fillRect(135, 220, 175, 55); ctx.strokeRect(135, 220, 175, 55);
+        ctx.fillStyle = '#7f4f24';
+        ctx.fillRect(135, 200, 95, 22);
+      } else if (topic === 'SUNFLOWER') {
+        ctx.fillStyle = '#2a9d8f';
+        ctx.fillRect(216, 230, 18, 170);
+        ctx.fillStyle = '#ffb703';
+        for (let a = 0; a < 12; a++) {
+          const rad = (a / 12) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(225 + Math.cos(rad) * 72, 185 + Math.sin(rad) * 72, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#7f4f24';
+        ctx.beginPath(); ctx.arc(225, 185, 48, 0, Math.PI * 2); ctx.fill();
+      } else if (topic === 'BOBA CUP') {
+        ctx.fillStyle = '#e6ccb2';
+        ctx.fillRect(155, 165, 140, 210); ctx.strokeRect(155, 165, 140, 210);
+        ctx.fillStyle = '#3d2331';
+        ctx.fillRect(245, 95, 22, 190);
+        [[185, 340], [225, 345], [265, 338], [205, 315], [245, 318]].forEach(([bx, by]) => {
+          ctx.beginPath(); ctx.arc(bx, by, 14, 0, Math.PI * 2); ctx.fill();
+        });
+      } else if (topic === 'ICE CREAM') {
+        ctx.fillStyle = '#e09f3e';
+        ctx.beginPath(); ctx.moveTo(165, 220); ctx.lineTo(285, 220); ctx.lineTo(225, 390); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ff8fab';
+        ctx.beginPath(); ctx.arc(225, 190, 68, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (topic === 'COZY HOUSE') {
+        ctx.fillStyle = '#fff3b0';
+        ctx.fillRect(125, 215, 200, 165); ctx.strokeRect(125, 215, 200, 165);
+        ctx.fillStyle = '#e63946';
+        ctx.beginPath(); ctx.moveTo(105, 215); ctx.lineTo(225, 115); ctx.lineTo(345, 215); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#7f4f24';
+        ctx.fillRect(200, 285, 50, 95);
+      } else {
+        // STARRY NIGHT
+        ctx.fillStyle = '#1d1e2c';
+        ctx.fillRect(35, 35, 380, 380);
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath(); ctx.arc(165, 155, 52, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#1d1e2c';
+        ctx.beginPath(); ctx.arc(190, 142, 46, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff3b0';
+        [[285, 130], [320, 210], [140, 280], [260, 310]].forEach(([sx, sy]) => {
+          ctx.fillRect(sx, sy, 14, 14);
+        });
+      }
+    }
+
+    function bindPaintCanvasEvents() {
+      const canvas = document.getElementById('paintCanvas');
+      if (!canvas || canvas._bound) return;
+      canvas._bound = true;
+
+      const getPos = (clientX, clientY) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * canvas.width,
+          y: ((clientY - rect.top) / rect.height) * canvas.height
+        };
+      };
+
+      const startDraw = (x, y) => {
+        isDrawingArt = true;
+        lastArtX = x;
+        lastArtY = y;
+      };
+
+      const moveDraw = (x, y) => {
+        if (!isDrawingArt) return;
+        const ctx = canvas.getContext('2d');
+        ctx.strokeStyle = currentPaintColor;
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lastArtX, lastArtY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        lastArtX = x;
+        lastArtY = y;
+      };
+
+      canvas.addEventListener('mousedown', (e) => {
+        const p = getPos(e.clientX, e.clientY);
+        startDraw(p.x, p.y);
+      });
+      canvas.addEventListener('mousemove', (e) => {
+        const p = getPos(e.clientX, e.clientY);
+        moveDraw(p.x, p.y);
+      });
+      window.addEventListener('mouseup', () => { isDrawingArt = false; });
+
+      canvas.addEventListener('touchstart', (e) => {
+        const p = getPos(e.touches[0].clientX, e.touches[0].clientY);
+        startDraw(p.x, p.y);
+      }, { passive: true });
+      canvas.addEventListener('touchmove', (e) => {
+        const p = getPos(e.touches[0].clientX, e.touches[0].clientY);
+        moveDraw(p.x, p.y);
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => { isDrawingArt = false; });
+    }
+
+    /* ==========================================================================
+       13. MODE 3: FLIRTY POCKET CHAT
+       ========================================================================== */
+    let chatInitialized = false;
+
+    const CHAT_RULES = [
+      {
+        keywords: ['miss', 'rindu', 'lonely', 'alone', 'see you'],
+        expr: EXPRESSIONS.POUTY,
+        badge: 'MISSING YOU 🥺',
+        action: '*Fahmi pouts softly & holds his phone closer*',
+        replies: [
+          "Aww sayang, I miss you even more right now 🥺 Wish I could teleport straight to you and give you the biggest hug!",
+          "Whenever you miss me, remember I'm probably thinking about you at the exact same second 💕 Let's plan our next hangout soon okay?"
+        ]
+      },
+      {
+        keywords: ['tired', 'sleepy', 'stress', 'penat', 'exhausted', 'work', 'study', 'sad'],
+        expr: EXPRESSIONS.BLUSH,
+        badge: 'CARING MODE 🥰',
+        action: '*Fahmi smiles gently with warm eyes*',
+        replies: [
+          "You worked so hard today, sayang. Go rest your eyes a little, drink water, and let me take care of you next time we meet ❤️",
+          "Hey, take a deep breath for me okay? I'm super proud of you always. Sending virtual head pats and forehead kisses!"
+        ]
+      },
+      {
+        keywords: ['hungry', 'food', 'dessert', 'pudding', 'creme', 'brulee', 'sweet', 'eat', 'craving', 'coffee', 'lapar'],
+        expr: EXPRESSIONS.WINK,
+        badge: 'DESSERT RUN 😉',
+        action: '*Fahmi winks playfully*',
+        replies: [
+          "Say less!! Caramel pudding, crème brûlée, or iced coffee—name it and I'm taking you there on our next date 😉🍮",
+          "Haha my cute foodie! Hold that craving, next time we go out we're getting your favorite sweet treat first!"
+        ]
+      },
+      {
+        keywords: ['bike', 'ride', 'motor', 'cafe racer', 'drive', 'vroom'],
+        expr: EXPRESSIONS.RELIEVED,
+        badge: 'EXCITED RIDER 😄',
+        action: '*Fahmi grins brightly grabbing two helmets*',
+        replies: [
+          "Helmet's ready for you sayang! Red cafe racer + sunset breeze + sayang holding on behind me = unbeatable combo 🏍️💨",
+          "Anytime you say the word! Just promise not to scream too loud when we take corners haha 😄"
+        ]
+      },
+      {
+        keywords: ['love', 'cute', 'handsome', 'hot', 'sweet', 'sayang', 'hehe'],
+        expr: EXPRESSIONS.BLUSH,
+        badge: 'SUPER BLUSHING 💓',
+        action: '*Fahmi covers his face smiling shyly*',
+        replies: [
+          "Stoppp you're making me blush through the screen sayang!! 😳💕 You're easily the cutest girl in the world.",
+          "I love you so much more, sayang ❤️ Thanks for always making my day brighter!"
+        ]
+      }
+    ];
+
+    const FALLBACK_REPLIES = [
+      {
+        expr: EXPRESSIONS.HAPPY,
+        badge: 'HAPPY GRIN 😊',
+        action: '*Fahmi smiles brightly reading your text*',
+        text: "Hehe reading texts from you literally boosts my mood 1000%! Tell me more about your day, sayang 💕"
+      },
+      {
+        expr: EXPRESSIONS.WINK,
+        badge: 'CHARMING WINK 😉',
+        action: '*Fahmi gives you a playful wink*',
+        text: "You always know how to keep me smiling, sayang 😉 Can't wait until we hang out again!"
+      },
+      {
+        expr: EXPRESSIONS.BLUSH,
+        badge: 'LOVESTRUCK 🥰',
+        action: '*Little hearts float around Fahmi*',
+        text: "Just seeing your name pop up on my screen makes me happy 🥰 What else are you up to right now?"
+      }
+    ];
+
+    function initChatMode() {
+      if (!chatInitialized) {
+        chatInitialized = true;
+        appendChatMessage(
+          'fahmi',
+          "Hey sayang! 💕 Whenever you miss me, text me anything here or tap a quick prompt below!",
+          EXPRESSIONS.HAPPY,
+          'ONLINE 😊',
+          '*Fahmi waves happily at you*'
+        );
+      }
+    }
+
+    function appendChatMessage(sender, text, expr = null, badge = '', actionText = '') {
+      const feed = document.getElementById('chatMessages');
+      const row = document.createElement('div');
+      row.className = sender === 'farah'
+        ? 'flex justify-end pop-in'
+        : 'flex items-end gap-2 pop-in';
+
+      if (sender === 'farah') {
+        row.innerHTML = `
+          <div class="bg-[#ff8fab] text-white border-2 border-[#3d2331] rounded-2xl rounded-br-none px-3 py-1.5 max-w-[78%] shadow-sm">
+            <p class="retro-text text-lg leading-tight">${escapeHtml(text)}</p>
+          </div>
+        `;
+      } else {
+        const avatarId = 'msgAvatar_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        row.innerHTML = `
+          <div class="w-9 h-9 rounded-full bg-white border-2 border-[#3d2331] overflow-hidden flex-shrink-0">
+            <canvas id="${avatarId}" width="512" height="512" class="w-full h-full"></canvas>
+          </div>
+          <div class="bg-white text-[#3d2331] border-2 border-[#3d2331] rounded-2xl rounded-bl-none px-3 py-1.5 max-w-[78%] shadow-sm">
+            <p class="retro-text text-lg leading-tight">${escapeHtml(text)}</p>
+          </div>
+        `;
+        setTimeout(() => {
+          drawFahmiPortrait(document.getElementById(avatarId), getEffectiveExpression(expr || EXPRESSIONS.HAPPY), 0);
+        }, 10);
+
+        if (expr) {
+          triggerChatFacePopup(expr, badge, actionText);
+        }
+      }
+
+      feed.appendChild(row);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function triggerChatFacePopup(expr, badge, actionText) {
+      chatExpression = expr;
+      const popup = document.getElementById('chatFacePopup');
+      document.getElementById('chatPopupMoodBadge').textContent = badge;
+      document.getElementById('chatPopupActionText').textContent = actionText;
+
+      popup.classList.remove('hidden');
+      popup.classList.remove('pop-in');
+      void popup.offsetWidth;
+      popup.classList.add('pop-in');
+
+      renderAllCharacterCanvases();
+    }
+
+    function hideChatPopup() {
+      document.getElementById('chatFacePopup').classList.add('hidden');
+    }
+
+    function sendQuickChat(text) {
+      processSayangMessage(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      processSayangMessage(text);
+    }
+
+    function sendStickerHeart() {
+      processSayangMessage('Sending you a million hearts! 💖💖💖');
+    }
+
+    function processSayangMessage(userText) {
+      sfx.click();
+      appendChatMessage('farah', userText);
+      addLove(5);
+
+      const statusEl = document.getElementById('chatTypingStatus');
+      statusEl.textContent = 'Fahmi is typing... 💭';
+
+      setTimeout(() => {
+        sfx.heart();
+        spawnFloatingHearts(3);
+        statusEl.textContent = 'Online • Always here for sayang';
+
+        // Flirty reaction when shirt and/or pants are removed in Fit Studio!
+        if (styleState.noShirt && styleState.noPants) {
+          appendChatMessage(
+            'fahmi',
+            "W-Wait sayang, you left me in just my green boxers in Fit Studio and now you're texting me?! 😳💓 Come give me a hug before I overheat!",
+            EXPRESSIONS.BLUSH,
+            'FLIRTY & SHY 😳💓',
+            '*Fahmi covers his blushing face in his green boxers*'
+          );
+          return;
+        } else if (styleState.noShirt) {
+          appendChatMessage(
+            'fahmi',
+            "Hehe you took my shirt off in Fit Studio and now you're sliding into my DMs? 😉💕 Careful sayang, I might start flirting back non-stop!",
+            EXPRESSIONS.WINK,
+            'SHIRTLESS RIZZ 😉',
+            '*Fahmi smirks playfully flexing a little*'
+          );
+          return;
+        } else if (styleState.noPants) {
+          appendChatMessage(
+            'fahmi',
+            "Sayang!! Why did you take my pants off before texting me?! 😳💚 At least you get to see my lucky green boxers haha~",
+            EXPRESSIONS.BLUSH,
+            'CAUGHT IN BOXERS 😳',
+            '*Fahmi blushes furiously hiding behind his phone*'
+          );
+          return;
+        }
+
+        const lower = userText.toLowerCase();
+        let matched = null;
+
+        for (const rule of CHAT_RULES) {
+          if (rule.keywords.some(kw => lower.includes(kw))) {
+            matched = rule;
+            break;
+          }
+        }
+
+        if (matched) {
+          const replyText = matched.replies[Math.floor(Math.random() * matched.replies.length)];
+          appendChatMessage('fahmi', replyText, matched.expr, matched.badge, matched.action);
+        } else {
+          const fb = FALLBACK_REPLIES[Math.floor(Math.random() * FALLBACK_REPLIES.length)];
+          appendChatMessage('fahmi', fb.text, fb.expr, fb.badge, fb.action);
+        }
+      }, 600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCareHud();
+      renderAllCharacterCanvases();
+    });
+  </script>
+</body>
+</html>
